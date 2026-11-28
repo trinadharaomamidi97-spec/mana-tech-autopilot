@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-29",
+  "posts": [
+    {
+      "id": "2026-11-29-01",
+      "status": "staged",
+      "topic": "deep-sea-bioluminescence",
+      "language": "te",
+      "title": "సముద్రపు చీకటిలో వెలిగే జీవులు!",
+      "description": "బయోల్యూమినెసెన్స్ అంటే జీవులు రసాయన చర్య ద్వారా తమంతట తాము కాంతిని ఉత్పత్తి చేయడం. లోతైన సముద్రంలో కొన్ని జీవులు ఆ కాంతిని ఆహారం కోసం, రక్షణ కోసం లేదా సమాచారానికి ఉపయోగిస్తాయి.",
+      "call_to_action": "చీకటిలో వెలిగే ఏ సముద్ర జీవి మీకు ఆసక్తికరంగా అనిపించింది?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Bioluminescence",
+        "#DeepSea",
+        "#OceanScience",
+        "#NatureFacts"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-11-29/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-11-29/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-11-29/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-11-29/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-11-29/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about deep sea bioluminescence.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "What is Bioluminescence? — NOAA Ocean Service",
+          "url": "https://oceanservice.noaa.gov/facts/biolum.html",
+          "checked_at": "2026-11-29"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
