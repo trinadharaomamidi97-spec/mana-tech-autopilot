@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-11-30-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "venus-long-day",
       "language": "te",
       "title": "వీనస్‌పై ఒక రోజు… ఒక ఏడాది కంటే పెద్దది!",
@@ -40,7 +40,8 @@
         "18105273746422605",
         "18105273764422605",
         "18105273800422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-11-29T22:15:57+00:00"
     }
   ]
 }
