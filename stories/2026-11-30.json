@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-30",
+  "stories": [
+    {
+      "id": "2026-11-30-story-01",
+      "status": "queued",
+      "topic": "venus-long-day",
+      "title": "వీనస్‌పై ఒక రోజు… ఒక ఏడాది కంటే పెద్దది!",
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-11-30/story-01.jpg",
+      "alt_text": "AI-generated artistic Story image about venus long day in India.",
+      "image_origin": "Cloudflare Workers AI generated photo-only Story image",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి."
+    }
+  ]
+}
