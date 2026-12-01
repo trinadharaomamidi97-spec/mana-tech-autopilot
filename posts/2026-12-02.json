@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-02",
+  "posts": [
+    {
+      "id": "2026-12-02-01",
+      "status": "staged",
+      "topic": "axolotl-regeneration",
+      "language": "te",
+      "title": "తన శరీర భాగాలను తిరిగి పెంచుకునే జీవి!",
+      "description": "ఆక్సొలాటిల్ అనే సాలమాండర్ తన కాళ్లు, తోకతో పాటు కొన్ని ఇతర శరీర భాగాలను కూడా తిరిగి పెంచుకోగలదు. ఈ ప్రత్యేక సామర్థ్యాన్ని శాస్త్రవేత్తలు కణజాల పునరుత్పత్తిని అర్థం చేసుకోవడానికి అధ్యయనం చేస్తున్నారు.",
+      "call_to_action": "ఈ జీవి గురించి మీకు ఆశ్చర్యంగా అనిపించిన విషయం ఏది?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Axolotl",
+        "#AnimalFacts",
+        "#Wildlife",
+        "#Science"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-02/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-02/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-02/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-02/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-02/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about axolotl regeneration.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Axolotl — Smithsonian's National Zoo",
+          "url": "https://nationalzoo.si.edu/animals/axolotl",
+          "checked_at": "2026-12-02"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
