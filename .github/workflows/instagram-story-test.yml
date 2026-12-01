@@ -2,8 +2,7 @@ name: Mana Tech Telugu — Instagram Story
 
 on:
   schedule:
-    - cron: "30 3 * * *" # Primary run: 9:00 AM IST
-    - cron: "50 3 * * *" # Safety retry: 9:20 AM IST; published Stories are skipped
+    - cron: "30 3 * * *" # 9:00 AM IST
   workflow_dispatch:
     inputs:
       post_date:
