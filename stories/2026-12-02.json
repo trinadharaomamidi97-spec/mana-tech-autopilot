@@ -3,13 +3,15 @@
   "stories": [
     {
       "id": "2026-12-02-story-01",
-      "status": "queued",
+      "status": "published",
       "topic": "axolotl-regeneration",
       "title": "తన శరీర భాగాలను తిరిగి పెంచుకునే జీవి!",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-02/story-01.jpg",
       "alt_text": "AI-generated artistic Story image about axolotl regeneration in India.",
       "image_origin": "Cloudflare Workers AI generated photo-only Story image",
-      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి."
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "instagram_media_id": "18129011522474232",
+      "published_at": "2026-12-01T21:53:55.107734+00:00"
     }
   ]
 }
