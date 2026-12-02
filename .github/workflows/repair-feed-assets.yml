@@ -1,0 +1,82 @@
+name: Repair missing Instagram Feed carousel slides
+
+on:
+  push:
+    paths:
+      - ".github/workflows/repair-feed-assets.yml"
+  workflow_dispatch:
+    inputs:
+      post_date:
+        description: "Existing staged carousel date (YYYY-MM-DD); defaults to today in India"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mana-tech-instagram-publisher
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    name: Restore missing slides without touching published Story
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Resolve repair date
+        id: date
+        env:
+          INPUT_DATE: ${{ inputs.post_date || '' }}
+        run: |
+          DATE_TO_REPAIR="$INPUT_DATE"
+          if [ -z "$DATE_TO_REPAIR" ]; then
+            DATE_TO_REPAIR="$(TZ=Asia/Kolkata date +%F)"
+          fi
+          echo "post_date=$DATE_TO_REPAIR" >> "$GITHUB_OUTPUT"
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image processing dependency
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install Pillow
+
+      - name: Generate only missing carousel slides
+        env:
+          POST_DATE: ${{ steps.date.outputs.post_date }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PYTHONPATH: instagram-publisher
+        run: python instagram-publisher/repair_missing_carousel.py --date "$POST_DATE"
+
+      - name: Commit and verify all four slides
+        env:
+          POST_DATE: ${{ steps.date.outputs.post_date }}
+        run: |
+          IMAGE_DIR="posts/images/$POST_DATE"
+          for index in 01 02 03 04; do
+            asset="$IMAGE_DIR/post-$index.jpg"
+            if [ ! -s "$asset" ]; then
+              echo "::error::Missing carousel image: $asset"
+              exit 1
+            fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$IMAGE_DIR"/post-*.jpg
+          if git diff --cached --quiet; then
+            echo "All four carousel slides were already committed."
+          else
+            git commit -m "Repair missing four-image Feed carousel for $POST_DATE"
+            git push origin HEAD:main
+          fi
+          echo "Feed assets repaired. Instagram publishing remains with the scheduled Feed workflow."
