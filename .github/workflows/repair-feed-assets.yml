@@ -68,6 +68,10 @@ jobs:
         env:
           POST_DATE: ${{ steps.date.outputs.post_date }}
         run: |
+          if [ ! -f "posts/$POST_DATE.json" ]; then
+            echo "No Feed manifest for $POST_DATE; skipping carousel commit."
+            exit 0
+          fi
           IMAGE_DIR="posts/images/$POST_DATE"
           for index in 01 02 03 04; do
             asset="$IMAGE_DIR/post-$index.jpg"
