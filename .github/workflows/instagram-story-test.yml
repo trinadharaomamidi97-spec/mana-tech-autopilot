@@ -102,7 +102,7 @@ jobs:
             fi
 
             if [ "$generated" -eq 0 ]; then
-              if [ -f "$FEED_MANIFEST" ] || [ -f "$FEED_IMAGE" ] || [ -f "$STORY_MANIFEST" ] || [ -f "$STORY_IMAGE" ]; then
+              if [ -f "$FEED_MANIFEST" ] || [ -e "$FEED_DIR" ] || [ -f "$STORY_MANIFEST" ] || [ -f "$STORY_IMAGE" ]; then
                 echo "::error::Image generation left partial files; refusing to overwrite them."
                 exit 1
               fi
