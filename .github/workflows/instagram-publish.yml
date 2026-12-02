@@ -57,6 +57,21 @@ jobs:
           PYTHONPATH: instagram-publisher
         run: python -m unittest discover -s tests -v
 
+      - name: Repair missing slides in an existing staged carousel
+        env:
+          POST_DATE: ${{ steps.date.outputs.post_date }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          PYTHONPATH: instagram-publisher
+        run: |
+          MANIFEST="posts/$POST_DATE.json"
+          if [ -f "$MANIFEST" ]; then
+            echo "Existing Feed manifest found; validating and restoring only missing carousel slides."
+            python instagram-publisher/repair_missing_carousel.py --date "$POST_DATE"
+          else
+            echo "No existing Feed manifest; the normal full-generation step will prepare the carousel."
+          fi
+
       - name: Generate four clean AI carousel images and separate Story image
         env:
           POST_DATE: ${{ steps.date.outputs.post_date }}
