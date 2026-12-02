@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-02-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "axolotl-regeneration",
       "language": "te",
       "title": "తన శరీర భాగాలను తిరిగి పెంచుకునే జీవి!",
@@ -45,7 +45,9 @@
       "creation_id": "18105716717422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-02T13:14:05+00:00",
-      "publish_started_at": "2026-12-02T13:14:08+00:00"
+      "publish_started_at": "2026-12-02T13:14:08+00:00",
+      "instagram_media_id": "18358662235250373",
+      "published_at": "2026-12-02T13:14:13+00:00"
     }
   ]
 }
