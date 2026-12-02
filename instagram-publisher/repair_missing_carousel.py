@@ -45,8 +45,9 @@ def main() -> int:
         raise RuntimeError("Unexpected manifest date or post count; refusing repair.")
 
     post = manifest["posts"][0]
-    if post.get("status") not in {"staged", "queued"}:
-        raise RuntimeError(f"Refusing to repair a post in status {post.get('status')!r}.")
+    status = post.get("status")
+    if status not in {"staged", "queued", "published"}:
+        raise RuntimeError(f"Refusing to repair a post in status {status!r}.")
     if post.get("carousel_slide_count") != 4:
         raise RuntimeError("Manifest does not declare the expected four-slide carousel.")
 
@@ -64,9 +65,6 @@ def main() -> int:
 
     account_id = os.getenv("CLOUDFLARE_ACCOUNT_ID", "").strip()
     token = os.getenv("CLOUDFLARE_API_TOKEN", "").strip()
-    if not account_id or not token:
-        raise RuntimeError("Cloudflare account/token secrets are required to regenerate missing slides.")
-
     image_dir.mkdir(parents=True, exist_ok=True)
     for index in range(1, 5):
         path = image_dir / f"post-{index:02d}.jpg"
@@ -75,6 +73,10 @@ def main() -> int:
             print(f"Preserving existing slide {index}/4: {path.name}")
             continue
 
+        if status == "published":
+            raise RuntimeError("A published post is missing a carousel slide; refusing to alter published media.")
+        if not account_id or not token:
+            raise RuntimeError("Cloudflare account/token secrets are required to regenerate missing slides.")
         heading, body = slide_copy(topic)[index - 1]
         print(f"Generating missing slide {index}/4 for {slug}...")
         generated = cloudflare_generate(
