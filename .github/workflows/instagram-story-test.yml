@@ -58,17 +58,20 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           FEED_MANIFEST="posts/$POST_DATE.json"
-          FEED_IMAGE="posts/images/$POST_DATE/post-01.jpg"
+          FEED_DIR="posts/images/$POST_DATE"
           STORY_MANIFEST="stories/$POST_DATE.json"
           STORY_IMAGE="stories/images/$POST_DATE/story-01.jpg"
 
-          has_feed=0
+          has_feed=1
           has_story=0
-          [ -f "$FEED_MANIFEST" ] && [ -f "$FEED_IMAGE" ] && has_feed=1
-          [ -f "$STORY_MANIFEST" ] && [ -f "$STORY_IMAGE" ] && has_story=1
+          if [ ! -s "$FEED_MANIFEST" ]; then has_feed=0; fi
+          for index in 01 02 03 04; do
+            if [ ! -s "$FEED_DIR/post-$index.jpg" ]; then has_feed=0; fi
+          done
+          [ -f "$STORY_MANIFEST" ] && [ -s "$STORY_IMAGE" ] && has_story=1
 
-          if { [ -f "$FEED_MANIFEST" ] || [ -f "$FEED_IMAGE" ]; } && [ "$has_feed" -eq 0 ]; then
-            echo "::error::The Feed asset pair is incomplete for $POST_DATE; refusing to overwrite it."
+          if { [ -f "$FEED_MANIFEST" ] || [ -e "$FEED_DIR" ]; } && [ "$has_feed" -eq 0 ]; then
+            echo "::error::The four-slide Feed carousel is incomplete for $POST_DATE; refusing to publish a partial carousel."
             exit 1
           fi
           if { [ -f "$STORY_MANIFEST" ] || [ -f "$STORY_IMAGE" ]; } && [ "$has_story" -eq 0 ]; then
@@ -108,7 +111,14 @@ jobs:
             fi
           fi
 
-          for asset in "$FEED_MANIFEST" "$FEED_IMAGE" "$STORY_MANIFEST" "$STORY_IMAGE"; do
+          for index in 01 02 03 04; do
+            asset="$FEED_DIR/post-$index.jpg"
+            if [ ! -s "$asset" ]; then
+              echo "::error::Required Feed carousel slide is missing or empty: $asset"
+              exit 1
+            fi
+          done
+          for asset in "$FEED_MANIFEST" "$STORY_MANIFEST" "$STORY_IMAGE"; do
             if [ ! -s "$asset" ]; then
               echo "::error::Required daily asset is missing or empty: $asset"
               exit 1
@@ -117,7 +127,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$FEED_MANIFEST" "$FEED_IMAGE" "$STORY_MANIFEST" "$STORY_IMAGE"
+          git add "$FEED_MANIFEST" "$FEED_DIR"/post-*.jpg "$STORY_MANIFEST" "$STORY_IMAGE"
           if git diff --cached --quiet; then
             echo "Daily assets were already committed; no repository write needed."
           else
