@@ -1,12 +1,10 @@
 name: Repair missing Instagram Feed carousel slides
 
 on:
-  schedule:
-    - cron: "45 3 * * *" # 9:15 AM IST; recover yesterday's queued Feed if needed
   workflow_dispatch:
     inputs:
       post_date:
-        description: "Existing staged carousel date (YYYY-MM-DD); defaults to today in India"
+        description: "Existing staged carousel date (YYYY-MM-DD); use the date to recover"
         required: false
         type: string
 
