@@ -3,13 +3,15 @@
   "stories": [
     {
       "id": "2026-12-03-story-01",
-      "status": "queued",
+      "status": "published",
       "topic": "aurora-lights",
       "title": "ఆకాశంలో రంగుల కాంతుల నాట్యం!",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-03/story-01.jpg",
       "alt_text": "AI-generated artistic Story image about aurora lights in India.",
       "image_origin": "Cloudflare Workers AI generated photo-only Story image",
-      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి."
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "instagram_media_id": "18150584932605428",
+      "published_at": "2026-12-03T03:00:35.820826+00:00"
     }
   ]
 }
