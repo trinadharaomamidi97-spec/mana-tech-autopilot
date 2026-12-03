@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "posts": [
+    {
+      "id": "2026-12-03-01",
+      "status": "staged",
+      "topic": "aurora-lights",
+      "language": "te",
+      "title": "ఆకాశంలో రంగుల కాంతుల నాట్యం!",
+      "description": "అరోరా కాంతులు సూర్యుడి నుంచి వచ్చిన విద్యుత్ ఆవేశిత కణాలు భూమి వాతావరణంలోని వాయువులతో పరస్పరం చర్య చేసినప్పుడు ఏర్పడతాయి. ఈ ప్రక్రియ వల్ల ధ్రువ ప్రాంతాల ఆకాశంలో ఆకుపచ్చ, గులాబీ, ఊదా వంటి రంగులు కనిపించవచ్చు.",
+      "call_to_action": "ఈ రంగుల ఆకాశాన్ని ప్రత్యక్షంగా చూడాలనుకుంటున్నారా?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Aurora",
+        "#NorthernLights",
+        "#SpaceScience",
+        "#Nature"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-03/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-03/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-03/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-03/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-03/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about aurora lights.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Auroras — NASA Science",
+          "url": "https://science.nasa.gov/sun/auroras/",
+          "checked_at": "2026-12-03"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
