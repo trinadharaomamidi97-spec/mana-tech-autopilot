@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-03-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "aurora-lights",
       "language": "te",
       "title": "ఆకాశంలో రంగుల కాంతుల నాట్యం!",
@@ -41,7 +41,10 @@
         "18105917954422605",
         "18105917978422605"
       ],
-      "carousel_container_started_at": "2026-12-03T17:27:04+00:00"
+      "carousel_container_started_at": "2026-12-03T17:27:04+00:00",
+      "creation_id": "18105918005422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-03T17:27:09+00:00"
     }
   ]
 }
