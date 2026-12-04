@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-05",
+  "posts": [
+    {
+      "id": "2026-12-05-01",
+      "status": "staged",
+      "topic": "coral-reef-life",
+      "language": "te",
+      "title": "సముద్రంలో రంగుల నగరాలు!",
+      "description": "పగడపు దిబ్బలు అనేక సముద్ర జీవులకు ఆహారం, ఆశ్రయం అందించే సంక్లిష్ట పర్యావరణ వ్యవస్థలు. పగడాలు చిన్న జంతువులు; వాటిలో నివసించే సూక్ష్మ శైవలాలతో ఉన్న సంబంధం వాటి జీవనానికి ముఖ్యమైనది.",
+      "call_to_action": "పగడపు దిబ్బల్లో మీకు కనిపించాలనుకునే జీవి ఏది?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#CoralReefs",
+        "#OceanLife",
+        "#MarineScience",
+        "#Nature"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-05/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-05/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-05/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-05/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-05/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about coral reef life.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Corals and Coral Reefs — NOAA",
+          "url": "https://oceanservice.noaa.gov/education/tutorial_corals/",
+          "checked_at": "2026-12-05"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
