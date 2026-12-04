@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-05-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "coral-reef-life",
       "language": "te",
       "title": "సముద్రంలో రంగుల నగరాలు!",
@@ -40,7 +40,8 @@
         "18106116374422605",
         "18106116401422605",
         "18106116497422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-04T22:42:49+00:00"
     }
   ]
 }
