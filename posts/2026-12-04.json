@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "posts": [
+    {
+      "id": "2026-12-04-01",
+      "status": "staged",
+      "topic": "honeybee-waggle-dance",
+      "language": "te",
+      "title": "తేనెటీగలు నాట్యంతో దారి చెబుతాయి!",
+      "description": "ఆహారం ఉన్న ప్రదేశం దిశ, దూరం గురించి తేనెటీగలు తమ గూడు సహచరాలకు వాగుల్ డాన్స్ ద్వారా సంకేతాలు ఇస్తాయి. నాట్యంలో శరీరాన్ని కదిలించే తీరు ఆహార వనరుల స్థానాన్ని తెలియజేయడంలో సహాయపడుతుంది.",
+      "call_to_action": "ఇలాంటి సమాచార వ్యవస్థను ఊహించగలరా?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#HoneyBees",
+        "#AnimalBehaviour",
+        "#NatureFacts",
+        "#Science"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-04/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-04/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-04/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-04/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-04/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about honeybee waggle dance.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Bee Communication — USDA Agricultural Research Service",
+          "url": "https://www.ars.usda.gov/",
+          "checked_at": "2026-12-04"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
