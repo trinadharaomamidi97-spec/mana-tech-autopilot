@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-06",
+  "posts": [
+    {
+      "id": "2026-12-06-01",
+      "status": "staged",
+      "topic": "monarch-butterfly-migration",
+      "language": "te",
+      "title": "వేల కిలోమీటర్లు ప్రయాణించే సీతాకోకచిలుక!",
+      "description": "మోనార్క్ సీతాకోకచిలుకలు ఉత్తర అమెరికాలోని ప్రాంతాల నుంచి మెక్సికోలోని శీతాకాల నివాస ప్రాంతాలకు దీర్ఘదూర వలస ప్రయాణం చేస్తాయి. ఈ ప్రయాణంలో అనేక తరాల సీతాకోకచిలుకలు భాగమవుతాయి.",
+      "call_to_action": "ఇంత చిన్న జీవి చేసే ప్రయాణం ఆశ్చర్యంగా ఉందా?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#MonarchButterfly",
+        "#Migration",
+        "#Wildlife",
+        "#NatureFacts"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-06/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-06/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-06/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-06/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-06/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about monarch butterfly migration.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Monarch Butterfly — U.S. Fish & Wildlife Service",
+          "url": "https://www.fws.gov/species/monarch-butterfly-danaus-plexippus",
+          "checked_at": "2026-12-06"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
