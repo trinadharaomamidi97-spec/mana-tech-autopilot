@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-07",
+  "posts": [
+    {
+      "id": "2026-12-07-01",
+      "status": "staged",
+      "topic": "saturn-rings",
+      "language": "te",
+      "title": "మంచు ముక్కలతో ఏర్పడిన గ్రహపు వలయాలు!",
+      "description": "శని గ్రహపు వలయాలు అనేక చిన్న మంచు, రాతి ముక్కలతో ఏర్పడ్డాయి. అవి గ్రహం చుట్టూ వేర్వేరు కక్ష్యల్లో తిరుగుతూ విస్తారమైన వలయాల్లా కనిపిస్తాయి.",
+      "call_to_action": "శని వలయాలను దగ్గరగా చూడగలిగితే ఎలా ఉంటుంది?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Saturn",
+        "#PlanetScience",
+        "#NASA",
+        "#SpaceFacts"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-07/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-07/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-07/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-07/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-07/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about saturn rings.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Saturn — NASA Science",
+          "url": "https://science.nasa.gov/saturn/",
+          "checked_at": "2026-12-07"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
