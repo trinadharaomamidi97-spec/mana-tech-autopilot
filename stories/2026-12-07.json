@@ -3,13 +3,15 @@
   "stories": [
     {
       "id": "2026-12-07-story-01",
-      "status": "queued",
+      "status": "published",
       "topic": "saturn-rings",
       "title": "మంచు ముక్కలతో ఏర్పడిన గ్రహపు వలయాలు!",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-07/story-01.jpg",
       "alt_text": "AI-generated artistic Story image about saturn rings in India.",
       "image_origin": "Cloudflare Workers AI generated photo-only Story image",
-      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి."
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "instagram_media_id": "17884687824543659",
+      "published_at": "2026-12-07T14:04:31.115175+00:00"
     }
   ]
 }
