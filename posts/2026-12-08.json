@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "posts": [
+    {
+      "id": "2026-12-08-01",
+      "status": "staged",
+      "topic": "tardigrade",
+      "language": "te",
+      "title": "అతి చిన్నదైనా అద్భుతమైన జీవి!",
+      "description": "టార్డిగ్రేడ్‌లు సూక్ష్మ పరిమాణం గల ఎనిమిది కాళ్ల జీవులు. కొన్ని జాతులు అననుకూల పరిస్థితుల్లో తమ జీవక్రియను తీవ్రంగా తగ్గించి తాత్కాలికంగా తట్టుకునే స్థితిలోకి వెళ్లగలవు.",
+      "call_to_action": "ఇంత చిన్న జీవి గురించి ముందెప్పుడైనా విన్నారా?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Tardigrade",
+        "#MicroWorld",
+        "#Biology",
+        "#ScienceFacts"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-08/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-08/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-08/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-08/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-08/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about tardigrade.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Tardigrades — NASA Astrobiology",
+          "url": "https://astrobiology.nasa.gov/",
+          "checked_at": "2026-12-08"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
