@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-08-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "tardigrade",
       "language": "te",
       "title": "అతి చిన్నదైనా అద్భుతమైన జీవి!",
@@ -40,7 +40,8 @@
         "18106645118422605",
         "18106645136422605",
         "18106645157422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-08T04:35:14+00:00"
     }
   ]
 }
