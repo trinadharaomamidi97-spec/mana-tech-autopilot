@@ -72,8 +72,8 @@ def commons_asset(query:str,story_topic:str)->dict[str,Any]:
                     url=info.get("url","")
                     if not mime.startswith("video/") or not url.lower().split("?")[0].endswith((".mp4",".webm",".ogv",".ogg",".mov")): continue
                 else:
-                    if not mime.startswith("image/") or width<720 or height<480: continue
-                    url=info.get("thumburl") or info.get("url")
+                    if not mime.startswith("image/") or not ((width>=3840 and height>=2160) or (height>=3840 and width>=2160)): continue
+                    url=info.get("url")
                     if not url: continue
                 meta=info.get("extmetadata",{}); title=page.get("title","")
                 title_words=_words(title+" "+clean(meta.get("ImageDescription","")))
@@ -111,12 +111,12 @@ def visual_clip(asset:dict[str,Any],dest:Path,work:Path,index:int)->None:
     download(asset,src)
     if asset["media_type"]=="video":
         ffmpeg(["ffmpeg","-y","-stream_loop","-1","-i",str(src),"-t","8","-an","-vf",
-          "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
-          "-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",str(dest)])
+          "scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,fps=30,eq=saturation=1.22:contrast=1.06,setsar=1",
+          "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",str(dest)])
     else:
         ffmpeg(["ffmpeg","-y","-loop","1","-framerate","30","-i",str(src),"-t","8","-vf",
-          "scale=1200:2134:force_original_aspect_ratio=increase,crop=1200:2134,"
-          "zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1920:fps=30,setsar=1",
+          "scale=2400:4267:force_original_aspect_ratio=increase,crop=2400:4267,"
+          "zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=2160x3840:fps=30,eq=saturation=1.22:contrast=1.06,setsar=1",
           "-an","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",str(dest)])
 
 def make_music(path:Path)->None:
@@ -129,7 +129,7 @@ def make_music(path:Path)->None:
         mask=(t>=i*10)&(t<(i+1)*10); local=t[mask]-i*10
         swell=np.minimum(1.0,local/1.8)*np.minimum(1.0,(10-local)/1.8)
         pad=sum(np.sin(2*np.pi*hz*local) for hz in chord)
-        audio[mask]+=0.060*swell*pad
+        audio[mask]+=0.090*swell*pad
     fade=np.minimum(1.0,t/1.5)*np.minimum(1.0,(seconds-t)/2.0)
     pcm=(np.clip(audio*fade,-0.8,0.8)*32767).astype("<i2")
     with wave.open(str(path),"wb") as w:
@@ -158,9 +158,9 @@ def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:
     concat=work/"concat.txt"
     concat.write_text("".join(f"file '{p.as_posix()}'\n" for p in segments),encoding="utf-8")
     sub=srt.as_posix().replace(":",r"\:")
-    vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=32,Outline=1,Shadow=0,BorderStyle=3,BackColour=&H80000000,Alignment=2,MarginV=260,MarginL=90,MarginR=90,WrapStyle=2'"
+    vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=58,Outline=2,Shadow=1,BorderStyle=3,BackColour=&H80000000,Alignment=2,MarginV=520,MarginL=180,MarginR=180,WrapStyle=2'"
     ffmpeg(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-i",str(music),
-      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.35,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
+      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.90,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
       "-vf",vf,"-map","0:v:0","-map","[mix]","-t","40","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
       "-c:a","aac","-b:a","160k","-ar","48000","-movflags","+faststart",str(out)])
 
@@ -196,10 +196,10 @@ def main()->None:
         narration=" ".join(scene[0] for scene in story["scenes"])
         manifest={"story_id":story["id"],"topic":story["topic"],"title":story["title"],"hook":story["hook"],
           "generated_date_ist":dt.datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(),"duration_seconds":40,
-          "format":"1080x1920","fps":30,"audio_voice":"male","background_music":"original locally synthesized ambient instrumental mixed quietly under narration","tts_model":TTS_MODEL_ID,
+          "format":"2160x3840","fps":30,"audio_voice":"male","background_music":"original locally synthesized ambient instrumental mixed at clearly audible level under narration","tts_model":TTS_MODEL_ID,
           "tts_model_license":"CC-BY-4.0","tts_attribution":"Indic Tiny TTS Telugu by Sulabh Katiyar; AI4Bharat Rasa dataset. https://huggingface.co/sulabhkatiyar/indic-tiny-tts-telugu",
           "narration":narration,"source_urls":story["source_urls"],
-          "fact_check_note":"Prepared script with source links; review claims before publication.","media_policy":"Only scene-query or story-topic matched Commons assets are accepted; unrelated fallback is disabled.","subtitle_style":"Wrapped Telugu captions with safe bottom margin and dark translucent background.","music_note":"Original instrumental generated locally; no third-party music track.",
+          "fact_check_note":"Prepared script with source links; review claims before publication.","media_policy":"Only scene-query or story-topic matched Commons assets are accepted; unrelated fallback is disabled.","subtitle_style":"Wrapped Telugu captions with safe bottom margin and dark translucent background.","music_note":"Original instrumental generated locally; mixed at a clearly audible level beneath narration; no third-party music track.",
           "scenes":[{"seconds":8,"narration":line,"visual_query":query,"footage":asset}
                     for (line,query),asset in zip(story["scenes"],assets)]}
         (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
