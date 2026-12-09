@@ -1,19 +1,24 @@
 #!/usr/bin/env python3
 """Build a 40-second Telugu narrated vertical Reel from licensed stock footage."""
 from __future__ import annotations
+
 import argparse
 import json
 import os
 import subprocess
+import sys
 import tempfile
+import wave
 from pathlib import Path
 from typing import Any
 
 import requests
-from google.cloud import texttospeech
+from huggingface_hub import snapshot_download
 
 OUT = Path(os.getenv("OUTPUT_DIR", "output"))
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+TTS_MODEL_ID = os.getenv("TTS_MODEL_ID", "sulabhkatiyar/indic-tiny-tts-telugu")
+TTS_VOICE = os.getenv("TTS_VOICE", "male")
 
 
 def required_env(name: str) -> str:
@@ -28,8 +33,8 @@ def make_story(topic: str) -> dict[str, Any]:
     prompt = f"""
 Create a factual 40-second Telugu (India) documentary-style short Reel about: {topic!r}.
 Return ONLY JSON with this shape:
-{{"title":"Telugu title","hook":"short Telugu hook","scenes":[{{"seconds":8,"narration":"natural spoken Telugu, 1-2 sentences","visual_query":"2-5 English words describing the exact footage","fact_note":"brief factual basis","source_urls":["https://credible-source.example/page"]}}]}}
-Exactly five scenes, each exactly 8 seconds. Keep the complete narration concise enough for 40 seconds at a clear moderate pace (about 65-75 Telugu words total). Do not invent statistics or sensational claims. Use web search to ground factual statements and include at least one credible evidence URL per scene. Omit any claim you cannot verify. Each visual query must depict its narration literally and specifically. Use natural conversational Telugu, not English transliteration.
+{{"title":"Telugu title","hook":"short Telugu hook","scenes":[{{"seconds":8,"narration":"natural spoken Telugu, 1-2 short sentences","visual_query":"2-5 English words describing the exact footage","fact_note":"brief factual basis","source_urls":["https://credible-source.example/page"]}}]}}
+Exactly five scenes, each exactly 8 seconds. Keep the complete narration concise enough for 40 seconds at a clear moderate pace (about 55-65 Telugu words total, around 10-13 words per scene). Do not invent statistics or sensational claims. Use web search to ground factual statements and include at least one credible evidence URL per scene. Omit any claim you cannot verify. Each visual query must depict its narration literally and specifically. Use natural conversational Telugu, not English transliteration.
 """
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     response = requests.post(
@@ -43,8 +48,15 @@ Exactly five scenes, each exactly 8 seconds. Keep the complete narration concise
         timeout=120,
     )
     response.raise_for_status()
-    raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
-    story = json.loads(raw[raw.find("{"):raw.rfind("}") + 1])
+    payload = response.json()
+    try:
+        raw = payload["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError, TypeError) as exc:
+        raise RuntimeError(f"Gemini returned no usable story: {payload}") from exc
+    start, end = raw.find("{"), raw.rfind("}")
+    if start < 0 or end <= start:
+        raise RuntimeError("Gemini did not return a JSON story")
+    story = json.loads(raw[start:end + 1])
     scenes = story.get("scenes", [])
     if len(scenes) != 5:
         raise RuntimeError("AI did not return exactly five scenes")
@@ -55,6 +67,32 @@ Exactly five scenes, each exactly 8 seconds. Keep the complete narration concise
         if not urls or not all(isinstance(u, str) and u.startswith("https://") for u in urls):
             raise RuntimeError("A scene is missing credible evidence URLs")
     return story
+
+
+def load_local_tts():
+    """Download the small ONNX model and load it locally; no speech API or billing."""
+    model_dir = snapshot_download(
+        repo_id=TTS_MODEL_ID,
+        ignore_patterns=["*.safetensors"],
+    )
+    sys.path.insert(0, model_dir)
+    from indic_tiny_tts import TinyTTSOnnx
+
+    return TinyTTSOnnx.from_pretrained(model_dir)
+
+
+def synthesize_telugu(tts: Any, text: str, destination: Path) -> float:
+    audio = tts.synthesize(text, voice=TTS_VOICE)
+    tts.save_wav(audio, str(destination))
+    with wave.open(str(destination), "rb") as wav_file:
+        duration = wav_file.getnframes() / float(wav_file.getframerate())
+    if duration > 7.85:
+        raise RuntimeError(
+            f"One scene's Telugu narration is {duration:.1f}s; shorten its narration to fit the 8-second scene."
+        )
+    if duration <= 0:
+        raise RuntimeError("TTS produced an empty audio file")
+    return duration
 
 
 def pixabay_video(query: str, api_key: str) -> dict[str, Any]:
@@ -133,56 +171,50 @@ def download_clip(asset: dict[str, Any], destination: Path) -> None:
         raise RuntimeError(f"Downloaded footage is unexpectedly small: {destination.name}")
 
 
-def synthesize_telugu(text: str, destination: Path) -> None:
-    client = texttospeech.TextToSpeechClient()
-    voice = texttospeech.VoiceSelectionParams(
-        language_code="te-IN",
-        name=os.getenv("TTS_VOICE_NAME", "te-IN-Standard-B"),
-    )
-    audio_config = texttospeech.AudioConfig(
-        audio_encoding=texttospeech.AudioEncoding.MP3,
-        speaking_rate=0.96,
-        pitch=-1.0,
-    )
-    result = client.synthesize_speech(
-        input=texttospeech.SynthesisInput(text=text),
-        voice=voice,
-        audio_config=audio_config,
-    )
-    destination.write_bytes(result.audio_content)
-
-
 def run_ffmpeg(command: list[str]) -> None:
     subprocess.run(command, check=True)
 
 
-def render(clips: list[Path], narration: Path, output: Path, work: Path) -> None:
-    shots = []
-    for index, clip in enumerate(clips):
+def render(clips: list[Path], audios: list[Path], subtitles: Path, output: Path, work: Path) -> None:
+    segments = []
+    for index, (clip, audio) in enumerate(zip(clips, audios)):
         shot = work / f"shot_{index:02d}.mp4"
         run_ffmpeg([
             "ffmpeg", "-y", "-stream_loop", "-1", "-i", str(clip), "-t", "8", "-an",
             "-vf", "scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1",
             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(shot),
         ])
-        shots.append(shot)
+        segment = work / f"segment_{index:02d}.mp4"
+        run_ffmpeg([
+            "ffmpeg", "-y", "-i", str(shot), "-i", str(audio),
+            "-filter_complex", "[1:a]apad=pad_dur=8,atrim=duration=8,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+            "-map", "0:v:0", "-map", "[a]", "-t", "8",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-ar", "48000",
+            "-movflags", "+faststart", str(segment),
+        ])
+        segments.append(segment)
+
     concat_file = work / "concat.txt"
     concat_file.write_text(
-        "".join(f"file '{shot.as_posix()}'\n" for shot in shots),
+        "".join(f"file '{segment.as_posix()}'\n" for segment in segments),
         encoding="utf-8",
     )
-    silent_video = work / "video.mp4"
+    # Burn Telugu subtitles into the final video while retaining the separate SRT.
+    subtitle_path = subtitles.as_posix().replace(":", r"\:")
+    subtitle_filter = (
+        f"subtitles=filename='{subtitle_path}':"
+        "force_style='FontName=Noto Sans Telugu,FontSize=22,Outline=2,Shadow=1,Alignment=2,MarginV=145'"
+    )
     run_ffmpeg([
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
-        "-t", "40", "-c", "copy", str(silent_video),
+        "-vf", subtitle_filter, "-t", "40",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:a", "copy", "-ar", "48000", "-movflags", "+faststart", str(output),
     ])
-    run_ffmpeg([
-        "ffmpeg", "-y", "-i", str(silent_video), "-i", str(narration), "-t", "40",
-        "-map", "0:v:0", "-map", "1:a:0", "-vf", "format=yuv420p",
-        "-af", "loudnorm=I=-16:TP=-1.5:LRA=11,apad=pad_dur=40",
-        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
-        "-shortest", "-movflags", "+faststart", str(output),
-    ])
+
+
+def timestamp(seconds: int) -> str:
+    return f"00:00:{seconds:02d},000"
 
 
 def main() -> None:
@@ -194,34 +226,40 @@ def main() -> None:
         work = Path(temp_dir)
         story = make_story(args.topic)
         pixabay_key = required_env("PIXABAY_API_KEY")
+        print(f"Loading local Telugu TTS model: {TTS_MODEL_ID}")
+        tts = load_local_tts()
         clip_paths: list[Path] = []
+        audio_paths: list[Path] = []
         footage = []
         nasa_candidates = []
         for index, scene in enumerate(story["scenes"], start=1):
-            print(f"Finding footage for scene {index}/5: {scene['visual_query']}")
+            print(f"Preparing scene {index}/5: {scene['visual_query']}")
             asset = pixabay_video(scene["visual_query"], pixabay_key)
             clip_path = work / f"scene_{index:02d}.mp4"
             download_clip(asset, clip_path)
             clip_paths.append(clip_path)
             footage.append(asset)
-            # NASA results are attached as review-only alternatives, never auto-inserted.
+            audio_path = work / f"narration_{index:02d}.wav"
+            duration = synthesize_telugu(tts, scene["narration"].strip(), audio_path)
+            audio_paths.append(audio_path)
+            scene["narration_duration_seconds"] = round(duration, 2)
             nasa_candidates.append(nasa_video_candidates(scene["visual_query"]))
-        narration_text = " ".join(scene["narration"].strip() for scene in story["scenes"])
-        narration_path = work / "narration.mp3"
-        synthesize_telugu(narration_text, narration_path)
-        output = OUT / "mana-tech-telugu-reel.mp4"
-        render(clip_paths, narration_path, output, work)
 
+        narration_text = " ".join(scene["narration"].strip() for scene in story["scenes"])
         srt_lines = []
         for index, scene in enumerate(story["scenes"]):
             start, end = index * 8, index * 8 + 8
             srt_lines.extend([
                 str(index + 1),
-                f"00:00:{start:02d},000 --> 00:00:{end:02d},000",
+                f"{timestamp(start)} --> {timestamp(end)}",
                 scene["narration"],
                 "",
             ])
-        (OUT / "subtitles.srt").write_text("\n".join(srt_lines), encoding="utf-8")
+        srt_path = OUT / "subtitles.srt"
+        srt_path.write_text("\n".join(srt_lines), encoding="utf-8")
+
+        output = OUT / "mana-tech-telugu-reel.mp4"
+        render(clip_paths, audio_paths, srt_path, output, work)
 
         manifest = {
             "topic": args.topic,
@@ -230,14 +268,19 @@ def main() -> None:
             "duration_seconds": 40,
             "format": "1080x1920",
             "fps": 30,
-            "audio_voice": os.getenv("TTS_VOICE_NAME", "te-IN-Standard-B"),
+            "audio_voice": TTS_VOICE,
+            "tts_model": TTS_MODEL_ID,
+            "tts_model_license": "CC-BY-4.0; attribution required",
+            "tts_attribution": "Indic Tiny TTS Telugu by Sulabh Katiyar; Telugu male voice trained using AI4Bharat Rasa dataset. https://huggingface.co/sulabhkatiyar/indic-tiny-tts-telugu",
             "narration": narration_text,
             "nasa_review_candidates": nasa_candidates,
             "nasa_clearance_note": "NASA candidates are not used in the rendered MP4. Verify each item's rights and third-party credits manually before any use.",
+            "fact_check_note": "AI-provided evidence URLs are leads, not proof of accuracy. Review all claims and sources before publishing.",
             "scenes": [
                 {
                     "seconds": scene["seconds"],
                     "narration": scene["narration"],
+                    "narration_duration_seconds": scene["narration_duration_seconds"],
                     "visual_query": scene["visual_query"],
                     "fact_note": scene.get("fact_note"),
                     "source_urls": scene["source_urls"],
@@ -251,7 +294,9 @@ def main() -> None:
             encoding="utf-8",
         )
         (OUT / "caption.txt").write_text(
-            story.get("title", args.topic) + "\n\n" + narration_text,
+            story.get("title", args.topic) + "\n\n" + narration_text
+            + "\n\nVoice: Indic Tiny TTS Telugu (male). Model and dataset credits: "
+            + "https://huggingface.co/sulabhkatiyar/indic-tiny-tts-telugu",
             encoding="utf-8",
         )
         print(f"Created {output}")
