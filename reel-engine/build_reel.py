@@ -113,7 +113,7 @@ def make_music(path:Path)->None:
         mask=(t>=i*10)&(t<(i+1)*10); local=t[mask]-i*10
         swell=np.minimum(1.0,local/1.8)*np.minimum(1.0,(10-local)/1.8)
         pad=sum(np.sin(2*np.pi*hz*local) for hz in chord)
-        audio[mask]+=0.010*swell*pad
+        audio[mask]+=0.060*swell*pad
     fade=np.minimum(1.0,t/1.5)*np.minimum(1.0,(seconds-t)/2.0)
     pcm=(np.clip(audio*fade,-0.8,0.8)*32767).astype("<i2")
     with wave.open(str(path),"wb") as w:
@@ -144,7 +144,7 @@ def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:
     sub=srt.as_posix().replace(":",r"\:")
     vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=32,Outline=1,Shadow=0,BorderStyle=3,BackColour=&H80000000,Alignment=2,MarginV=260,MarginL=90,MarginR=90,WrapStyle=2'"
     ffmpeg(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-i",str(music),
-      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.14,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
+      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.35,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
       "-vf",vf,"-map","0:v:0","-map","[mix]","-t","40","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
       "-c:a","aac","-b:a","160k","-ar","48000","-movflags","+faststart",str(out)])
 
