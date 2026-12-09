@@ -19,8 +19,8 @@ class ReelTests(unittest.TestCase):
         self.assertEqual(len(daily_story("not-a-story")["scenes"]), 5)
     def test_telugu_subtitles_are_wrapped(self):
         wrapped = wrap_telugu("ఇది ఒక చిన్న తెలుగు వాక్యం వీడియోలో సరిగ్గా కనిపించాలి")
-        self.assertIn(r"\\N", wrapped)
-        self.assertLessEqual(len(wrapped.split(r"\\N")), 2)
+        self.assertIn(chr(92) + "N", wrapped)
+        self.assertLessEqual(len(wrapped.split(chr(92) + "N")), 2)
     def test_metadata_html_cleanup(self):
         self.assertEqual(clean({"value": "<a>CC BY-SA 4.0</a>"}), "CC BY-SA 4.0")
 
