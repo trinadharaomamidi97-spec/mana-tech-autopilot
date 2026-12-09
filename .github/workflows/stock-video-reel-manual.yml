@@ -39,8 +39,8 @@ jobs:
         env:
           TTS_MODEL_ID: sulabhkatiyar/indic-tiny-tts-telugu
           OUTPUT_DIR: output
-          REEL_TOPIC: \${{ inputs.topic }}
-          HF_HOME: \${{ runner.temp }}/huggingface
+          REEL_TOPIC: ${ inputs.topic }}
+          HF_HOME: ${ runner.temp }}/huggingface
         run: |
           if [ -n "$REEL_TOPIC" ]; then
             python reel-engine/build_reel.py --topic "$REEL_TOPIC"
@@ -50,7 +50,7 @@ jobs:
       - name: Upload Reel, caption, subtitles and credits
         uses: actions/upload-artifact@v4
         with:
-          name: mana-tech-telugu-daily-reel-\${{ github.run_number }}
+          name: mana-tech-telugu-daily-reel-${ github.run_number }}
           path: |
             output/mana-tech-telugu-reel.mp4
             output/manifest.json
