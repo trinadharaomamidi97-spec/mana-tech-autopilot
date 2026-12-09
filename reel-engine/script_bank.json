@@ -1,20 +1,19 @@
 {
   "version": 1,
-  "selection": "UTC-date-day-of-year modulo stories.length",
-  "note": "Prepared evergreen Telugu scripts. Verify source pages before publication; no AI-generated factual claims.",
+  "selection": "India local date ordinal modulo stories.length",
+  "note": "Prepared Telugu scripts with source links; review factual claims before publishing.",
   "stories": [
     {
-      "id": "octopus-three-hearts",
+      "id": "octopus",
       "title": "ఆక్టోపస్‌కు మూడు గుండెలు ఎందుకు?",
       "hook": "మూడు గుండెలు ఉన్న జీవి!",
       "topic": "Octopus biology",
       "source_urls": [
-        "https://ocean.si.edu/ocean-life/invertebrates/octopuses",
-        "https://www.britannica.com/animal/octopus-mollusk"
+        "https://ocean.si.edu/ocean-life/invertebrates/octopuses"
       ],
       "scenes": [
         [
-          "సముద్రంలో ఆక్టోపస్ అనే జీవికి ఒకటి కాదు… మూడు గుండెలు ఉంటాయి.",
+          "సముద్రంలో ఆక్టోపస్‌కు ఒకటి కాదు… మూడు గుండెలు ఉంటాయి.",
           "octopus underwater swimming"
         ],
         [
@@ -26,7 +25,7 @@
           "octopus close up underwater"
         ],
         [
-          "దాని రక్తం ఎరుపు కాదు; రాగి ఆధారిత హీమోసయానిన్ వల్ల నీలంగా కనిపిస్తుంది.",
+          "దాని రక్తం రాగి ఆధారిత హీమోసయానిన్ వల్ల నీలంగా కనిపిస్తుంది.",
           "blue blood octopus underwater"
         ],
         [
@@ -36,7 +35,7 @@
       ]
     },
     {
-      "id": "venus-day",
+      "id": "venus",
       "title": "శుక్రగ్రహంలో ఒక రోజు ఎంత పెద్దదో తెలుసా?",
       "hook": "ఒక రోజు… ఒక ఏడాదికంటే ఎక్కువ!",
       "topic": "Venus rotation",
@@ -50,18 +49,18 @@
         ],
         [
           "శుక్రగ్రహం తన అక్షం చుట్టూ చాలా నెమ్మదిగా తిరుగుతుంది.",
-          "Venus planet rotation animation"
+          "Venus planet rotation"
         ],
         [
-          "అక్కడ ఒక పూర్తి భ్రమణానికి భూమి రోజుల ప్రకారం సుమారు 243 రోజులు పడుతుంది.",
+          "అక్కడ ఒక పూర్తి భ్రమణానికి సుమారు 243 భూమి రోజులు పడతాయి.",
           "Venus planet close up"
         ],
         [
-          "కానీ సూర్యుని చుట్టూ ఒకసారి తిరగడానికి సుమారు 225 రోజులు మాత్రమే పడతాయి.",
+          "సూర్యుని చుట్టూ తిరగడానికి సుమారు 225 రోజులు మాత్రమే పడతాయి.",
           "Venus orbit sun space"
         ],
         [
-          "అంటే శుక్రగ్రహంలో ఒక రోజు… అక్కడి ఒక సంవత్సరంకంటే కూడా ఎక్కువ!",
+          "అంటే శుక్రగ్రహంలో ఒక రోజు… అక్కడి ఒక సంవత్సరంకంటే ఎక్కువ!",
           "Venus sunrise surface"
         ]
       ]
@@ -72,8 +71,7 @@
       "hook": "చిన్న జీవి… అసాధారణ శక్తి!",
       "topic": "Tardigrades",
       "source_urls": [
-        "https://www.nhm.ac.uk/discover/what-are-tardigrades.html",
-        "https://www.nasa.gov/"
+        "https://www.nhm.ac.uk/discover/what-are-tardigrades.html"
       ],
       "scenes": [
         [
@@ -81,7 +79,7 @@
           "tardigrade microscope close up"
         ],
         [
-          "ఇది తీవ్రమైన చలి, వేడి వంటి కఠిన పరిస్థితులను కొంతకాలం తట్టుకోగలదు.",
+          "ఇది తీవ్రమైన చలి, వేడి వంటి కఠిన పరిస్థితులను తట్టుకోగలదు.",
           "tardigrade microscope movement"
         ],
         [
@@ -93,23 +91,22 @@
           "tardigrade water drop microscope"
         ],
         [
-          "సూక్ష్మ ప్రపంచంలో ఇంకా ఎన్నో ఆశ్చర్యాలు దాగి ఉన్నాయని ఇది గుర్తుచేస్తుంది.",
+          "సూక్ష్మ ప్రపంచంలో ఎన్నో ఆశ్చర్యాలు దాగి ఉన్నాయని ఇది గుర్తుచేస్తుంది.",
           "microscopic water drop nature"
         ]
       ]
     },
     {
-      "id": "honeybee-dance",
+      "id": "bees",
       "title": "తేనెటీగలు నృత్యంతో సమాచారాన్ని పంచుకుంటాయి",
       "hook": "టీగల భాష… ఒక నృత్యం!",
       "topic": "Honeybee waggle dance",
       "source_urls": [
-        "https://www.britannica.com/science/waggle-dance",
-        "https://www.nationalgeographic.com/animals/invertebrates/facts/honeybees"
+        "https://www.britannica.com/science/waggle-dance"
       ],
       "scenes": [
         [
-          "తేనెటీగలు ఆహారం ఎక్కడ ఉందో తమ తోటి తేనెటీగలకు చెబుతాయి.",
+          "తేనెటీగలు ఆహారం ఎక్కడ ఉందో తోటి తేనెటీగలకు చెబుతాయి.",
           "honey bees flying flowers"
         ],
         [
@@ -121,23 +118,22 @@
           "honeybee waggle dance macro"
         ],
         [
-          "నృత్యం చేసే దిశ, వ్యవధి ద్వారా ఆహారం ఉన్న దిశ, దూరం గురించి సంకేతాలు ఇస్తాయి.",
+          "నృత్యం ద్వారా ఆహారం ఉన్న దిశ, దూరం గురించి సంకేతాలు ఇస్తాయి.",
           "honeybees on honeycomb"
         ],
         [
-          "చిన్న తేనెటీగల సమాజంలో సమాచార మార్పిడి ఎంత అద్భుతమో చూడండి!",
+          "చిన్న తేనెటీగల సమాజంలో సమాచార మార్పిడి అద్భుతంగా జరుగుతుంది.",
           "honeybee collecting nectar"
         ]
       ]
     },
     {
-      "id": "saturn-rings",
+      "id": "saturn",
       "title": "శని గ్రహపు వలయాలు శాశ్వతం కావు",
       "hook": "శని వలయాలు కనుమరుగవుతాయా?",
       "topic": "Saturn rings",
       "source_urls": [
-        "https://science.nasa.gov/saturn/facts/",
-        "https://science.nasa.gov/mission/cassini/"
+        "https://science.nasa.gov/saturn/facts/"
       ],
       "scenes": [
         [
@@ -150,10 +146,10 @@
         ],
         [
           "వాటిలోని పదార్థం నిరంతరం కదులుతూ ఉంటుంది.",
-          "Saturn ring particles animation"
+          "Saturn ring particles"
         ],
         [
-          "శని గురుత్వాకర్షణ వల్ల కొంత వలయ పదార్థం గ్రహం వైపు పడుతోంది.",
+          "కొంత వలయ పదార్థం శని గ్రహం వైపు పడుతోంది.",
           "Saturn planet rings NASA"
         ],
         [
@@ -168,8 +164,7 @@
       "hook": "సూర్యుడి ఉపరితలానికంటే వేడిగా!",
       "topic": "Lightning temperature",
       "source_urls": [
-        "https://www.weather.gov/safety/lightning-science",
-        "https://www.nssl.noaa.gov/education/svrwx101/lightning/"
+        "https://www.weather.gov/safety/lightning-science"
       ],
       "scenes": [
         [
@@ -177,7 +172,7 @@
           "lightning storm night"
         ],
         [
-          "మెరుపు మార్గంలోని గాలి సుమారు ముప్పై వేల డిగ్రీల సెల్సియస్ వరకు వేడెక్కవచ్చు.",
+          "మెరుపు మార్గంలోని గాలి సుమారు ముప్పై వేల డిగ్రీల వరకు వేడెక్కవచ్చు.",
           "lightning bolt close up"
         ],
         [
@@ -185,11 +180,11 @@
           "sun surface solar flare"
         ],
         [
-          "వేగంగా వేడెక్కిన గాలి అకస్మాత్తుగా విస్తరించడం వల్ల ఉరుము ఏర్పడుతుంది.",
+          "వేగంగా వేడెక్కిన గాలి విస్తరించడం వల్ల ఉరుము ఏర్పడుతుంది.",
           "thunderstorm lightning clouds"
         ],
         [
-          "ప్రకృతిలోని విద్యుత్ శక్తి ఎంత శక్తివంతమైనదో మెరుపు చూపిస్తుంది.",
+          "ప్రకృతిలోని విద్యుత్ శక్తి ఎంత శక్తివంతమో మెరుపు చూపిస్తుంది.",
           "lightning over landscape"
         ]
       ]
@@ -200,8 +195,7 @@
       "hook": "సముద్రంలో సహజమైన నీలి వెలుగు!",
       "topic": "Bioluminescence",
       "source_urls": [
-        "https://oceanservice.noaa.gov/facts/biolum.html",
-        "https://ocean.si.edu/ocean-life/plants-algae/bioluminescence"
+        "https://oceanservice.noaa.gov/facts/biolum.html"
       ],
       "scenes": [
         [
@@ -217,11 +211,11 @@
           "bioluminescent plankton beach"
         ],
         [
-          "ఈ వెలుగు ఆహாரம் పొందడం, எதிரிகளைத் தவிர்ப்பது போன்ற పనులకు உதவலாம்.",
+          "ఈ వెలుగు ఆహారం పొందడానికి లేదా శత్రువుల నుంచి తప్పించుకోవడానికి ఉపయోగపడవచ్చు.",
           "glowing jellyfish deep sea"
         ],
         [
-          "இருண்ட கடலிலும் இயற்கை ஒளியை உருவாக்கும் உயிர்கள் வாழ்கின்றன.",
+          "చీకటి సముద్రంలో కూడా సహజ కాంతిని సృష్టించే జీవులు ఉన్నాయి.",
           "blue glowing ocean at night"
         ]
       ]
