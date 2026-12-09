@@ -1,66 +1,60 @@
-name: Generate manual stock-video Reel
-
+name: Daily automatic Telugu stock-video Reel
 on:
+  schedule:
+    - cron: "23 9 * * *"
+      timezone: "Asia/Kolkata"
   workflow_dispatch:
     inputs:
       topic:
-        description: "One clear topic for a 40-second Telugu Reel"
-        required: true
+        description: "Optional prepared story ID/title (leave blank for automatic selection)"
+        required: false
         type: string
-
 permissions:
   contents: read
-
 concurrency:
-  group: mana-tech-stock-video-reel-generator
+  group: mana-tech-daily-stock-video-reel
   cancel-in-progress: false
-
 jobs:
   build:
-    name: Generate and package one Telugu Reel
+    name: Generate one 40-second Telugu Reel
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
-      - name: Check out this isolated feature branch
+      - name: Check out isolated project
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install FFmpeg and Telugu font support
+      - name: Install FFmpeg and Telugu fonts
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
-
-      - name: Install isolated Reel Engine dependencies and test
+      - name: Install local TTS dependencies and run tests
         run: |
           python -m pip install --upgrade pip
           python -m pip install -r reel-engine/requirements.txt
           PYTHONPATH=reel-engine python -m unittest discover -s reel-engine -p 'test_*.py' -v
-
-      - name: Generate the 40-second Reel
+      - name: Generate daily Reel (no API secrets)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TTS_MODEL_ID: sulabhkatiyar/indic-tiny-tts-telugu
-          TTS_VOICE: male
           OUTPUT_DIR: output
-          REEL_TOPIC: ${{ inputs.topic }}
-          HF_HOME: ${{ runner.temp }}/huggingface
-        run: python reel-engine/build_reel.py --topic "$REEL_TOPIC"
-
-      - name: Upload MP4 and review metadata
+          REEL_TOPIC: \${{ inputs.topic }}
+          HF_HOME: \${{ runner.temp }}/huggingface
+        run: |
+          if [ -n "$REEL_TOPIC" ]; then
+            python reel-engine/build_reel.py --topic "$REEL_TOPIC"
+          else
+            python reel-engine/build_reel.py
+          fi
+      - name: Upload Reel, caption, subtitles and credits
         uses: actions/upload-artifact@v4
         with:
-          name: mana-tech-telugu-reel-${{ github.run_number }}
+          name: mana-tech-telugu-daily-reel-\${{ github.run_number }}
           path: |
             output/mana-tech-telugu-reel.mp4
             output/manifest.json
             output/caption.txt
             output/subtitles.srt
           if-no-files-found: error
-          retention-days: 3
+          retention-days: 7
