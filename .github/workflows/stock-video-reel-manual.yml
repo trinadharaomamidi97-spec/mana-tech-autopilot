@@ -1,5 +1,8 @@
 name: Daily automatic Telugu stock-video Reel
 on:
+  push:
+    branches:
+      - poc/zero-cost-telugu-tts
   schedule:
     - cron: "23 9 * * *"
       timezone: "Asia/Kolkata"
