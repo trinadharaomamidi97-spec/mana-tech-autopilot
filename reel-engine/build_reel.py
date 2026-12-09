@@ -173,17 +173,17 @@ def main()->None:
             print(f"Voice duration: {duration:.2f}s")
         lines=[]
         for i,(line,_) in enumerate(story["scenes"]):
-            start=i*8; lines.extend([str(i+1),f"00:00:{start:02d},000 --> 00:00:{start+8:02d},000",line,""])
+            start=i*8; lines.extend([str(i+1),f"00:00:{start:02d},000 --> 00:00:{start+8:02d},000",wrap_telugu(line),""])
         srt=OUT/"subtitles.srt"; srt.write_text("\n".join(lines),encoding="utf-8")
         music=work/"original_ambient_music.wav"; make_music(music)
         output=OUT/"mana-tech-telugu-reel.mp4"; render(clips,audios,srt,output,work,music); validate(output)
         narration=" ".join(scene[0] for scene in story["scenes"])
         manifest={"story_id":story["id"],"topic":story["topic"],"title":story["title"],"hook":story["hook"],
           "generated_date_ist":dt.datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(),"duration_seconds":40,
-          "format":"1080x1920","fps":30,"audio_voice":"male","tts_model":TTS_MODEL_ID,
+          "format":"1080x1920","fps":30,"audio_voice":"male","background_music":"original locally synthesized ambient instrumental mixed quietly under narration","tts_model":TTS_MODEL_ID,
           "tts_model_license":"CC-BY-4.0","tts_attribution":"Indic Tiny TTS Telugu by Sulabh Katiyar; AI4Bharat Rasa dataset. https://huggingface.co/sulabhkatiyar/indic-tiny-tts-telugu",
           "narration":narration,"source_urls":story["source_urls"],
-          "fact_check_note":"Prepared script with source links; review claims before publication.",
+          "fact_check_note":"Prepared script with source links; review claims before publication.","media_policy":"Only scene-query or story-topic matched Commons assets are accepted; unrelated fallback is disabled.","subtitle_style":"Wrapped Telugu captions with safe bottom margin and dark translucent background.","music_note":"Original instrumental generated locally; no third-party music track.",
           "scenes":[{"seconds":8,"narration":line,"visual_query":query,"footage":asset}
                     for (line,query),asset in zip(story["scenes"],assets)]}
         (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
