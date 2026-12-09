@@ -128,7 +128,7 @@ def wrap_telugu(text:str,max_chars:int=27)->str:
             rows.append(current); current=word
         else: current=candidate
     if current: rows.append(current)
-    return r"\N".join(rows[:2])
+    return r"\N".join(rows[:3])
 
 def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:Path)->None:
     segments=[]
