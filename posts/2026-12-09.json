@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-09-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "octopus-three-hearts",
       "language": "te",
       "title": "ఆక్టోపస్‌కు మూడు గుండెలు ఉంటాయని తెలుసా?",
@@ -45,7 +45,9 @@
       "creation_id": "18106796753422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-09T01:26:24+00:00",
-      "publish_started_at": "2026-12-09T01:26:25+00:00"
+      "publish_started_at": "2026-12-09T01:26:25+00:00",
+      "instagram_media_id": "18082463954725548",
+      "published_at": "2026-12-09T01:26:31+00:00"
     }
   ]
 }
