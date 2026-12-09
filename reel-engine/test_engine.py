@@ -1,5 +1,5 @@
 import unittest
-from build_reel import TTS_MODEL_ID, TTS_VOICE, daily_story, clean
+from build_reel import TTS_MODEL_ID, TTS_VOICE, daily_story, clean, wrap_telugu
 from config import DURATION_SECONDS, SCENE_COUNT, SCENE_SECONDS, WIDTH, HEIGHT, FPS
 
 class ReelTests(unittest.TestCase):
@@ -17,6 +17,10 @@ class ReelTests(unittest.TestCase):
         self.assertTrue(all(len(scene) == 2 for scene in story["scenes"]))
     def test_unknown_topic_uses_daily_story(self):
         self.assertEqual(len(daily_story("not-a-story")["scenes"]), 5)
+    def test_telugu_subtitles_are_wrapped(self):
+        wrapped = wrap_telugu("ఇది ఒక చిన్న తెలుగు వాక్యం వీడియోలో సరిగ్గా కనిపించాలి")
+        self.assertIn(r"\\N", wrapped)
+        self.assertLessEqual(len(wrapped.split(r"\\N")), 2)
     def test_metadata_html_cleanup(self):
         self.assertEqual(clean({"value": "<a>CC BY-SA 4.0</a>"}), "CC BY-SA 4.0")
 
