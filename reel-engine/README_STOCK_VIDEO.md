@@ -4,16 +4,17 @@ This is a separate daily Reel generator. It does not publish to Instagram/Facebo
 
 ## Daily output
 - Scheduled for 9:23 AM India time (GitHub can delay scheduled jobs during high load).
-- One 40-second vertical MP4 (1080×1920, 30 fps).
+- One 40-second vertical MP4 (1080×1920, 30 fps), with wrapped Telugu subtitles placed inside safe margins and timed per scene.
+- A quiet original ambient instrumental bed is synthesized locally and mixed under the male Telugu narration. No downloaded song, music API, paid licence or subscription is required.
 - Five 8-second scenes, Telugu male narration, burned-in Telugu subtitles and separate SRT.
 - Automatically selects a prepared Telugu story; no daily topic entry or approval.
-- Searches Wikimedia Commons for free-licensed video. If no suitable video is found, it uses a Commons still image with a cinematic pan/zoom treatment.
+- Searches Wikimedia Commons separately for each scene. Candidate media must match the scene query or story topic; unrelated generic fallback footage is rejected. If no relevant video exists, it tries a relevant still image with cinematic pan/zoom; if neither is found, the run fails rather than showing unrelated visuals.
 - Uploads MP4, caption, subtitles and licence/source manifest as a GitHub Actions artifact for 7 days.
 
 ## Cost and credentials
 - No Gemini, Pixabay, Pexels, Google Cloud TTS, API secrets, billing account, payment method or paid fallback.
 - Male Telugu narration runs locally on the GitHub runner using Indic Tiny TTS Telugu (ONNX).
-- Media comes from the public Wikimedia Commons API. Each selected file's creator, licence and file page are recorded in the output.
+- Media comes from the public Wikimedia Commons API. Scene/topic relevance is checked against Commons file titles and descriptions; relevance metadata is stored in the manifest. Each selected file's creator, licence and file page are recorded in the output.
 - Public GitHub-hosted runner usage is subject to GitHub's current terms and fair-use policies. Commons, Hugging Face and GitHub can be temporarily unavailable or rate-limit requests. Daily generation is the configured target, not an unconditional delivery guarantee.
 
 ## First-time activation
