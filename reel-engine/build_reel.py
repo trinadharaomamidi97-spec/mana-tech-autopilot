@@ -46,38 +46,54 @@ def _words(value:str)->set[str]:
     return {w.lower() for w in re.findall(r"[a-zA-Z0-9]+", value) if len(w)>2}
 
 def commons_asset(query:str,story_topic:str)->dict[str,Any]:
+    """Search Commons with progressively broader topic terms; never accept unrelated media."""
     qwords=_words(query); twords=_words(story_topic)
+    search_terms=[]
+    for term in (query, " ".join(sorted(qwords)), story_topic, " ".join(sorted(twords))):
+        term=term.strip()
+        if term and term.lower() not in [x.lower() for x in search_terms]:
+            search_terms.append(term)
+    # Query broadly and classify by actual MIME type. Commons search does not
+    # consistently honour filetype filters for every generator/search combination.
     for kind in ("video","image"):
-        params={"action":"query","format":"json","generator":"search","gsrsearch":f"filetype:{kind} {query}",
-                "gsrnamespace":6,"gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":1920}
-        r=SESSION.get(API,params=params,timeout=45)
-        if r.status_code==429:
-            time.sleep(5); r=SESSION.get(API,params=params,timeout=45)
-        r.raise_for_status()
-        found=[]
-        for page in r.json().get("query",{}).get("pages",{}).values():
-            info=(page.get("imageinfo") or [{}])[0]; mime=info.get("mime","")
-            width,height=int(info.get("width",0)),int(info.get("height",0))
-            if kind=="video":
-                url=info.get("url","")
-                if not mime.startswith("video/") or not url.lower().split("?")[0].endswith((".mp4",".webm",".ogv",".ogg",".mov")): continue
-            else:
-                if not mime.startswith("image/") or width<720 or height<480: continue
-                url=info.get("thumburl") or info.get("url")
-                if not url: continue
-            meta=info.get("extmetadata",{}); title=page.get("title","")
-            title_words=_words(title+" "+clean(meta.get("ImageDescription","")))
-            qhits=len(qwords & title_words); thits=len(twords & title_words)
-            if qhits<2 and thits<1: continue
-            found.append({"title":title,"url":url,"page_url":"https://commons.wikimedia.org/wiki/"+requests.utils.quote(title.replace(" ","_"),safe=":_"),
-                "media_type":kind,"mime":mime,"width":width,"height":height,"artist":clean(meta.get("Artist")),
-                "credit":clean(meta.get("Credit")),"license":clean(meta.get("LicenseShortName")),
-                "license_url":clean(meta.get("LicenseUrl")),"source":"Wikimedia Commons",
-                "matched_query_terms":sorted(qwords & title_words),"matched_topic_terms":sorted(twords & title_words)})
+        found={}
+        for term in search_terms:
+            params={"action":"query","format":"json","generator":"search","gsrsearch":term,
+                    "gsrnamespace":6,"gsrlimit":50,"prop":"imageinfo",
+                    "iiprop":"url|extmetadata|size|mime","iiurlwidth":1920}
+            r=SESSION.get(API,params=params,timeout=45)
+            if r.status_code==429:
+                time.sleep(5); r=SESSION.get(API,params=params,timeout=45)
+            r.raise_for_status()
+            for page in r.json().get("query",{}).get("pages",{}).values():
+                info=(page.get("imageinfo") or [{}])[0]
+                mime=info.get("mime",""); width,height=int(info.get("width",0)),int(info.get("height",0))
+                if kind=="video":
+                    url=info.get("url","")
+                    if not mime.startswith("video/") or not url.lower().split("?")[0].endswith((".mp4",".webm",".ogv",".ogg",".mov")): continue
+                else:
+                    if not mime.startswith("image/") or width<720 or height<480: continue
+                    url=info.get("thumburl") or info.get("url")
+                    if not url: continue
+                meta=info.get("extmetadata",{}); title=page.get("title","")
+                title_words=_words(title+" "+clean(meta.get("ImageDescription","")))
+                qhits=len(qwords & title_words); thits=len(twords & title_words)
+                # At least one concrete scene or story-topic term must match.
+                if qhits<1 and thits<1: continue
+                page_url="https://commons.wikimedia.org/wiki/"+requests.utils.quote(title.replace(" ","_"),safe=":_")
+                found[title]={"title":title,"url":url,"page_url":page_url,
+                    "media_type":kind,"mime":mime,"width":width,"height":height,
+                    "artist":clean(meta.get("Artist")),"credit":clean(meta.get("Credit")),
+                    "license":clean(meta.get("LicenseShortName")),"license_url":clean(meta.get("LicenseUrl")),
+                    "source":"Wikimedia Commons","matched_query_terms":sorted(qwords & title_words),
+                    "matched_topic_terms":sorted(twords & title_words),"search_term":term}
         if found:
-            found.sort(key=lambda x:(len(x["matched_query_terms"])*2+len(x["matched_topic_terms"])*3,x["width"]*x["height"]),reverse=True)
-            return found[0]
-    raise RuntimeError(f"No relevant Commons media for scene '{query}' in topic '{story_topic}'. Refusing unrelated footage.")
+            results=list(found.values())
+            results.sort(key=lambda x:(len(x["matched_query_terms"])*3+len(x["matched_topic_terms"])*4,
+                                       x["width"]*x["height"]),reverse=True)
+            print(f"Matched {kind} using Commons query: {results[0]['search_term']}")
+            return results[0]
+    raise RuntimeError(f"No topic-matched Commons video or image for scene '{query}' in story '{story_topic}'. Refusing unrelated footage.")
 
 def download(asset:dict[str,Any],path:Path)->None:
     with SESSION.get(asset["url"],stream=True,timeout=(30,120)) as r:
