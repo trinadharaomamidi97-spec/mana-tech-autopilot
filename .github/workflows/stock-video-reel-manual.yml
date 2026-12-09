@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - name: Check out this feature branch
+      - name: Check out this isolated feature branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
@@ -42,25 +42,15 @@ jobs:
           python -m pip install -r reel-engine/requirements.txt
           PYTHONPATH=reel-engine python -m unittest discover -s reel-engine -p 'test_*.py' -v
 
-      - name: Configure Google Cloud TTS credentials
-        env:
-          GOOGLE_TTS_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_TTS_SERVICE_ACCOUNT_JSON }}
-        run: |
-          if [ -z "$GOOGLE_TTS_SERVICE_ACCOUNT_JSON" ]; then
-            echo "Missing GOOGLE_TTS_SERVICE_ACCOUNT_JSON. See reel-engine/README_STOCK_VIDEO.md." >&2
-            exit 1
-          fi
-          printf '%s' "$GOOGLE_TTS_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/google-tts-service-account.json"
-          python -m json.tool "$RUNNER_TEMP/google-tts-service-account.json" >/dev/null
-          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/google-tts-service-account.json" >> "$GITHUB_ENV"
-
       - name: Generate the 40-second Reel
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
-          TTS_VOICE_NAME: te-IN-Standard-B
+          TTS_MODEL_ID: sulabhkatiyar/indic-tiny-tts-telugu
+          TTS_VOICE: male
           OUTPUT_DIR: output
           REEL_TOPIC: ${{ inputs.topic }}
+          HF_HOME: ${{ runner.temp }}/huggingface
         run: python reel-engine/build_reel.py --topic "$REEL_TOPIC"
 
       - name: Upload MP4 and review metadata
