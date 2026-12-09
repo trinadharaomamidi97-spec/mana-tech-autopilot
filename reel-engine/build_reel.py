@@ -175,7 +175,8 @@ def main()->None:
         for i,(line,_) in enumerate(story["scenes"]):
             start=i*8; lines.extend([str(i+1),f"00:00:{start:02d},000 --> 00:00:{start+8:02d},000",line,""])
         srt=OUT/"subtitles.srt"; srt.write_text("\n".join(lines),encoding="utf-8")
-        output=OUT/"mana-tech-telugu-reel.mp4"; render(clips,audios,srt,output,work); validate(output)
+        music=work/"original_ambient_music.wav"; make_music(music)
+        output=OUT/"mana-tech-telugu-reel.mp4"; render(clips,audios,srt,output,work,music); validate(output)
         narration=" ".join(scene[0] for scene in story["scenes"])
         manifest={"story_id":story["id"],"topic":story["topic"],"title":story["title"],"hook":story["hook"],
           "generated_date_ist":dt.datetime.now(ZoneInfo("Asia/Kolkata")).isoformat(),"duration_seconds":40,
