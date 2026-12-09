@@ -103,6 +103,33 @@ def visual_clip(asset:dict[str,Any],dest:Path,work:Path,index:int)->None:
           "zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=1080x1920:fps=30,setsar=1",
           "-an","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",str(dest)])
 
+def make_music(path:Path)->None:
+    """Create an original quiet ambient music bed locally."""
+    rate=48000; seconds=40
+    t=np.arange(rate*seconds,dtype=np.float32)/rate
+    audio=np.zeros_like(t)
+    chords=[(130.81,164.81,196.00),(110.00,146.83,174.61),(98.00,123.47,146.83),(116.54,146.83,174.61)]
+    for i,chord in enumerate(chords):
+        mask=(t>=i*10)&(t<(i+1)*10); local=t[mask]-i*10
+        swell=np.minimum(1.0,local/1.8)*np.minimum(1.0,(10-local)/1.8)
+        pad=sum(np.sin(2*np.pi*hz*local) for hz in chord)
+        audio[mask]+=0.010*swell*pad
+    fade=np.minimum(1.0,t/1.5)*np.minimum(1.0,(seconds-t)/2.0)
+    pcm=(np.clip(audio*fade,-0.8,0.8)*32767).astype("<i2")
+    with wave.open(str(path),"wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(rate)
+        w.writeframes(np.column_stack((pcm,pcm)).ravel().tobytes())
+
+def wrap_telugu(text:str,max_chars:int=27)->str:
+    words=text.split(); rows=[]; current=""
+    for word in words:
+        candidate=(current+" "+word).strip()
+        if current and len(candidate)>max_chars:
+            rows.append(current); current=word
+        else: current=candidate
+    if current: rows.append(current)
+    return r"\N".join(rows[:2])
+
 def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path)->None:
     segments=[]
     for i,(clip,audio) in enumerate(zip(clips,audios)):
