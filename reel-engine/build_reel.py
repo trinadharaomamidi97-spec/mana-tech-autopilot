@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 import requests
+import numpy as np
 from huggingface_hub import snapshot_download
 
 OUT=Path(os.getenv("OUTPUT_DIR","output"))
@@ -41,37 +42,42 @@ def make_audio(tts:Any,text:str,path:Path)->float:
     if seconds<=0 or seconds>7.85: raise RuntimeError(f"Telugu narration duration {seconds:.1f}s does not fit its 8-second scene")
     return seconds
 
-def commons_asset(query:str)->dict[str,Any]:
-    for term in (query,"nature science documentary"):
-        for kind in ("video","image"):
-            params={"action":"query","format":"json","generator":"search","gsrsearch":f"filetype:{kind} {term}",
-                    "gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":1920}
-            r=SESSION.get(API,params=params,timeout=45)
-            if r.status_code==429:
-                time.sleep(5); r=SESSION.get(API,params=params,timeout=45)
-            r.raise_for_status()
-            found=[]
-            for page in r.json().get("query",{}).get("pages",{}).values():
-                info=(page.get("imageinfo") or [{}])[0]
-                mime=info.get("mime","")
-                width,height=int(info.get("width",0)),int(info.get("height",0))
-                if kind=="video":
-                    url=info.get("url","")
-                    if not mime.startswith("video/") or not url.lower().split("?")[0].endswith((".mp4",".webm",".ogv",".ogg",".mov")): continue
-                else:
-                    if not mime.startswith("image/") or width<720 or height<480: continue
-                    url=info.get("thumburl") or info.get("url")
-                    if not url: continue
-                meta=info.get("extmetadata",{})
-                title=page.get("title","")
-                found.append({"title":title,"url":url,"page_url":"https://commons.wikimedia.org/wiki/"+requests.utils.quote(title.replace(" ","_"),safe=":_"),
-                    "media_type":kind,"mime":mime,"width":width,"height":height,"artist":clean(meta.get("Artist")),
-                    "credit":clean(meta.get("Credit")),"license":clean(meta.get("LicenseShortName")),
-                    "license_url":clean(meta.get("LicenseUrl")),"source":"Wikimedia Commons"})
-            if found:
-                found.sort(key=lambda x:x["width"]*x["height"],reverse=True)
-                return found[0]
-    raise RuntimeError("No suitable Wikimedia Commons media was found for: "+query)
+def _words(value:str)->set[str]:
+    return {w.lower() for w in re.findall(r"[a-zA-Z0-9]+", value) if len(w)>2}
+
+def commons_asset(query:str,story_topic:str)->dict[str,Any]:
+    qwords=_words(query); twords=_words(story_topic)
+    for kind in ("video","image"):
+        params={"action":"query","format":"json","generator":"search","gsrsearch":f"filetype:{kind} {query}",
+                "gsrnamespace":6,"gsrlimit":30,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":1920}
+        r=SESSION.get(API,params=params,timeout=45)
+        if r.status_code==429:
+            time.sleep(5); r=SESSION.get(API,params=params,timeout=45)
+        r.raise_for_status()
+        found=[]
+        for page in r.json().get("query",{}).get("pages",{}).values():
+            info=(page.get("imageinfo") or [{}])[0]; mime=info.get("mime","")
+            width,height=int(info.get("width",0)),int(info.get("height",0))
+            if kind=="video":
+                url=info.get("url","")
+                if not mime.startswith("video/") or not url.lower().split("?")[0].endswith((".mp4",".webm",".ogv",".ogg",".mov")): continue
+            else:
+                if not mime.startswith("image/") or width<720 or height<480: continue
+                url=info.get("thumburl") or info.get("url")
+                if not url: continue
+            meta=info.get("extmetadata",{}); title=page.get("title","")
+            title_words=_words(title+" "+clean(meta.get("ImageDescription","")))
+            qhits=len(qwords & title_words); thits=len(twords & title_words)
+            if qhits<2 and thits<1: continue
+            found.append({"title":title,"url":url,"page_url":"https://commons.wikimedia.org/wiki/"+requests.utils.quote(title.replace(" ","_"),safe=":_"),
+                "media_type":kind,"mime":mime,"width":width,"height":height,"artist":clean(meta.get("Artist")),
+                "credit":clean(meta.get("Credit")),"license":clean(meta.get("LicenseShortName")),
+                "license_url":clean(meta.get("LicenseUrl")),"source":"Wikimedia Commons",
+                "matched_query_terms":sorted(qwords & title_words),"matched_topic_terms":sorted(twords & title_words)})
+        if found:
+            found.sort(key=lambda x:(len(x["matched_query_terms"])*2+len(x["matched_topic_terms"])*3,x["width"]*x["height"]),reverse=True)
+            return found[0]
+    raise RuntimeError(f"No relevant Commons media for scene '{query}' in topic '{story_topic}'. Refusing unrelated footage.")
 
 def download(asset:dict[str,Any],path:Path)->None:
     with SESSION.get(asset["url"],stream=True,timeout=(30,120)) as r:
@@ -133,7 +139,7 @@ def main()->None:
         clips=[]; audios=[]; assets=[]
         for i,(line,query) in enumerate(story["scenes"],1):
             print(f"Scene {i}/5: {query}")
-            asset=commons_asset(query); clip=work/f"scene_{i:02d}.mp4"; visual_clip(asset,clip,work,i)
+            asset=commons_asset(query,story["topic"]); clip=work/f"scene_{i:02d}.mp4"; visual_clip(asset,clip,work,i)
             audio=work/f"narration_{i:02d}.wav"; duration=make_audio(tts,line,audio)
             clips.append(clip); audios.append(audio); assets.append(asset)
             print(f"Voice duration: {duration:.2f}s")
