@@ -209,8 +209,23 @@ def render(clips: list[Path], audios: list[Path], subtitles: Path, output: Path,
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
         "-vf", subtitle_filter, "-t", "40",
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        "-c:a", "copy", "-ar", "48000", "-movflags", "+faststart", str(output),
+        "-c:a", "copy", "-movflags", "+faststart", str(output),
     ])
+
+
+def validate_output(path: Path) -> None:
+    result = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-show_entries", "format=duration",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    duration = float(result.stdout.strip())
+    if abs(duration - 40.0) > 0.25:
+        raise RuntimeError(f"Rendered Reel duration is {duration:.2f}s, expected 40s")
 
 
 def timestamp(seconds: int) -> str:
@@ -260,6 +275,7 @@ def main() -> None:
 
         output = OUT / "mana-tech-telugu-reel.mp4"
         render(clip_paths, audio_paths, srt_path, output, work)
+        validate_output(output)
 
         manifest = {
             "topic": args.topic,
