@@ -196,6 +196,7 @@ def main() -> None:
         pixabay_key = required_env("PIXABAY_API_KEY")
         clip_paths: list[Path] = []
         footage = []
+        nasa_candidates = []
         for index, scene in enumerate(story["scenes"], start=1):
             print(f"Finding footage for scene {index}/5: {scene['visual_query']}")
             asset = pixabay_video(scene["visual_query"], pixabay_key)
@@ -203,6 +204,8 @@ def main() -> None:
             download_clip(asset, clip_path)
             clip_paths.append(clip_path)
             footage.append(asset)
+            # NASA results are attached as review-only alternatives, never auto-inserted.
+            nasa_candidates.append(nasa_video_candidates(scene["visual_query"]))
         narration_text = " ".join(scene["narration"].strip() for scene in story["scenes"])
         narration_path = work / "narration.mp3"
         synthesize_telugu(narration_text, narration_path)
@@ -229,6 +232,8 @@ def main() -> None:
             "fps": 30,
             "audio_voice": os.getenv("TTS_VOICE_NAME", "te-IN-Standard-B"),
             "narration": narration_text,
+            "nasa_review_candidates": nasa_candidates,
+            "nasa_clearance_note": "NASA candidates are not used in the rendered MP4. Verify each item's rights and third-party credits manually before any use.",
             "scenes": [
                 {
                     "seconds": scene["seconds"],
