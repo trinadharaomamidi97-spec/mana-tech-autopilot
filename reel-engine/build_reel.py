@@ -130,7 +130,7 @@ def wrap_telugu(text:str,max_chars:int=27)->str:
     if current: rows.append(current)
     return r"\N".join(rows[:2])
 
-def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path)->None:
+def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:Path)->None:
     segments=[]
     for i,(clip,audio) in enumerate(zip(clips,audios)):
         seg=work/f"segment_{i:02d}.mp4"
@@ -142,7 +142,7 @@ def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path)->None
     concat=work/"concat.txt"
     concat.write_text("".join(f"file '{p.as_posix()}'\n" for p in segments),encoding="utf-8")
     sub=srt.as_posix().replace(":",r"\:")
-    vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=22,Outline=2,Shadow=1,Alignment=2,MarginV=145'"
+    vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=32,Outline=1,Shadow=0,BorderStyle=3,BackColour=&H80000000,Alignment=2,MarginV=260,MarginL=90,MarginR=90,WrapStyle=2'"
     ffmpeg(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-vf",vf,"-af","apad,atrim=duration=40",
       "-t","40","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
       "-c:a","aac","-b:a","160k","-ar","48000","-movflags","+faststart",str(out)])
