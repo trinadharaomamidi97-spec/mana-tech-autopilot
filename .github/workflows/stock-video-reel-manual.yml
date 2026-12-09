@@ -60,7 +60,8 @@ jobs:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TTS_VOICE_NAME: te-IN-Standard-B
           OUTPUT_DIR: output
-        run: python reel-engine/build_reel.py --topic "${{ inputs.topic }}"
+          REEL_TOPIC: ${{ inputs.topic }}
+        run: python reel-engine/build_reel.py --topic "$REEL_TOPIC"
 
       - name: Upload MP4 and review metadata
         uses: actions/upload-artifact@v4
