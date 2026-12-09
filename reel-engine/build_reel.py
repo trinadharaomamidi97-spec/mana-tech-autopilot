@@ -44,7 +44,7 @@ def make_audio(tts:Any,text:str,path:Path)->float:
 def commons_asset(query:str)->dict[str,Any]:
     for term in (query,"nature science documentary"):
         for kind in ("video","image"):
-            params={"action":"query","format":"json","generator":"search","gsrsearch":f"filemime:{kind} {term}",
+            params={"action":"query","format":"json","generator":"search","gsrsearch":f"filetype:{kind} {term}",
                     "gsrnamespace":6,"gsrlimit":12,"prop":"imageinfo","iiprop":"url|extmetadata|size|mime","iiurlwidth":1920}
             r=SESSION.get(API,params=params,timeout=45)
             if r.status_code==429:
