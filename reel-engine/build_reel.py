@@ -172,7 +172,7 @@ def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:
     sub=srt.as_posix().replace(":",r"\:")
     vf=f"subtitles=filename='{sub}':force_style='FontName=Noto Sans Telugu,FontSize=58,Outline=2,Shadow=1,BorderStyle=3,BackColour=&H80000000,Alignment=2,MarginV=520,MarginL=180,MarginR=180,WrapStyle=2'"
     ffmpeg(["ffmpeg","-y","-f","concat","-safe","0","-i",str(concat),"-i",str(music),
-      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.90,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
+      "-filter_complex","[0:a]loudnorm=I=-16:TP=-1.5:LRA=11[voice];[1:a]volume=0.16,afade=t=in:st=0:d=1.5,afade=t=out:st=37:d=3[bg];[voice][bg]amix=inputs=2:duration=first:dropout_transition=2,alimiter=limit=0.95[mix]",
       "-vf",vf,"-map","0:v:0","-map","[mix]","-t","40","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",
       "-c:a","aac","-b:a","160k","-ar","48000","-movflags","+faststart",str(out)])
 
