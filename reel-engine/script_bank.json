@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "selection": "India local date ordinal modulo stories.length",
+  "note": "Prepared Telugu scripts with source links; review factual claims before publishing.",
+  "stories": [
+    {
+      "id": "octopus",
+      "title": "ఆక్టోపస్‌కు మూడు గుండెలు ఎందుకు?",
+      "hook": "మూడు గుండెలు ఉన్న జీవి!",
+      "topic": "Octopus biology",
+      "source_urls": [
+        "https://ocean.si.edu/ocean-life/invertebrates/octopuses"
+      ],
+      "scenes": [
+        [
+          "సముద్రంలో ఆక్టోపస్‌కు ఒకటి కాదు… మూడు గుండెలు ఉంటాయి.",
+          "octopus underwater swimming"
+        ],
+        [
+          "రెండు గుండెలు రక్తాన్ని మొప్పలకు పంపిస్తాయి.",
+          "octopus gills underwater"
+        ],
+        [
+          "మూడో గుండె శరీరంలోని మిగతా భాగాలకు రక్తాన్ని పంపిస్తుంది.",
+          "octopus close up underwater"
+        ],
+        [
+          "దాని రక్తం రాగి ఆధారిత హీమోసయానిన్ వల్ల నీలంగా కనిపిస్తుంది.",
+          "blue blood octopus underwater"
+        ],
+        [
+          "ప్రకృతి సృష్టించిన ఈ అద్భుతం సముద్ర జీవుల వైవిధ్యాన్ని చూపిస్తుంది.",
+          "octopus coral reef swimming"
+        ]
+      ]
+    },
+    {
+      "id": "venus",
+      "title": "శుక్రగ్రహంలో ఒక రోజు ఎంత పెద్దదో తెలుసా?",
+      "hook": "ఒక రోజు… ఒక ఏడాదికంటే ఎక్కువ!",
+      "topic": "Venus rotation",
+      "source_urls": [
+        "https://science.nasa.gov/venus/venus-facts/"
+      ],
+      "scenes": [
+        [
+          "మన సౌర కుటుంబంలో శుక్రగ్రహం ఒక విచిత్రమైన ప్రపంచం.",
+          "planet Venus space"
+        ],
+        [
+          "శుక్రగ్రహం తన అక్షం చుట్టూ చాలా నెమ్మదిగా తిరుగుతుంది.",
+          "Venus planet rotation"
+        ],
+        [
+          "అక్కడ ఒక పూర్తి భ్రమణానికి సుమారు 243 భూమి రోజులు పడతాయి.",
+          "Venus planet close up"
+        ],
+        [
+          "సూర్యుని చుట్టూ తిరగడానికి సుమారు 225 రోజులు మాత్రమే పడతాయి.",
+          "Venus orbit sun space"
+        ],
+        [
+          "అంటే శుక్రగ్రహంలో ఒక రోజు… అక్కడి ఒక సంవత్సరంకంటే ఎక్కువ!",
+          "Venus sunrise surface"
+        ]
+      ]
+    },
+    {
+      "id": "tardigrade",
+      "title": "అతి కఠిన పరిస్థితులను తట్టుకునే సూక్ష్మ జీవి",
+      "hook": "చిన్న జీవి… అసాధారణ శక్తి!",
+      "topic": "Tardigrades",
+      "source_urls": [
+        "https://www.nhm.ac.uk/discover/what-are-tardigrades.html"
+      ],
+      "scenes": [
+        [
+          "నీటి ఎలుగుబంటి అని పిలిచే టార్డిగ్రేడ్ చాలా చిన్న జీవి.",
+          "tardigrade microscope close up"
+        ],
+        [
+          "ఇది తీవ్రమైన చలి, వేడి వంటి కఠిన పరిస్థితులను తట్టుకోగలదు.",
+          "tardigrade microscope movement"
+        ],
+        [
+          "పరిస్థితులు అనుకూలంగా లేనప్పుడు ఇది క్రిప్టోబయోసిస్ స్థితిలోకి వెళ్లగలదు.",
+          "tardigrade scientific microscope"
+        ],
+        [
+          "ఆ స్థితిలో జీవక్రియ చాలా తక్కువ స్థాయికి పడిపోతుంది.",
+          "tardigrade water drop microscope"
+        ],
+        [
+          "సూక్ష్మ ప్రపంచంలో ఎన్నో ఆశ్చర్యాలు దాగి ఉన్నాయని ఇది గుర్తుచేస్తుంది.",
+          "microscopic water drop nature"
+        ]
+      ]
+    },
+    {
+      "id": "bees",
+      "title": "తేనెటీగలు నృత్యంతో సమాచారాన్ని పంచుకుంటాయి",
+      "hook": "టీగల భాష… ఒక నృత్యం!",
+      "topic": "Honeybee waggle dance",
+      "source_urls": [
+        "https://www.britannica.com/science/waggle-dance"
+      ],
+      "scenes": [
+        [
+          "తేనెటీగలు ఆహారం ఎక్కడ ఉందో తోటి తేనెటీగలకు చెబుతాయి.",
+          "honey bees flying flowers"
+        ],
+        [
+          "అవి అందుకోసం ఒక ప్రత్యేకమైన కదలికను ఉపయోగిస్తాయి.",
+          "honeybee hive close up"
+        ],
+        [
+          "దీనిని వాగిల్ డాన్స్ అని పిలుస్తారు.",
+          "honeybee waggle dance macro"
+        ],
+        [
+          "నృత్యం ద్వారా ఆహారం ఉన్న దిశ, దూరం గురించి సంకేతాలు ఇస్తాయి.",
+          "honeybees on honeycomb"
+        ],
+        [
+          "చిన్న తేనెటీగల సమాజంలో సమాచార మార్పిడి అద్భుతంగా జరుగుతుంది.",
+          "honeybee collecting nectar"
+        ]
+      ]
+    },
+    {
+      "id": "saturn",
+      "title": "శని గ్రహపు వలయాలు శాశ్వతం కావు",
+      "hook": "శని వలయాలు కనుమరుగవుతాయా?",
+      "topic": "Saturn rings",
+      "source_urls": [
+        "https://science.nasa.gov/saturn/facts/"
+      ],
+      "scenes": [
+        [
+          "శని గ్రహాన్ని ప్రత్యేకంగా చూపించేది దాని అందమైన వలయాలు.",
+          "Saturn rings planet space"
+        ],
+        [
+          "ఈ వలయాలు ప్రధానంగా మంచు ముక్కలు, రాతి శకలాలతో ఏర్పడ్డాయి.",
+          "Saturn rings close up"
+        ],
+        [
+          "వాటిలోని పదార్థం నిరంతరం కదులుతూ ఉంటుంది.",
+          "Saturn ring particles"
+        ],
+        [
+          "కొంత వలయ పదార్థం శని గ్రహం వైపు పడుతోంది.",
+          "Saturn planet rings NASA"
+        ],
+        [
+          "శని వలయాలు శాశ్వతం కావని శాస్త్రవేత్తలు భావిస్తున్నారు.",
+          "Saturn rings in space"
+        ]
+      ]
+    },
+    {
+      "id": "lightning",
+      "title": "మెరుపు ఎందుకు అంత వేడిగా ఉంటుంది?",
+      "hook": "సూర్యుడి ఉపరితలానికంటే వేడిగా!",
+      "topic": "Lightning temperature",
+      "source_urls": [
+        "https://www.weather.gov/safety/lightning-science"
+      ],
+      "scenes": [
+        [
+          "ఆకాశంలో మెరుపు కనిపించినప్పుడు ఉష్ణోగ్రత ఒక్కసారిగా పెరుగుతుంది.",
+          "lightning storm night"
+        ],
+        [
+          "మెరుపు మార్గంలోని గాలి సుమారు ముప్పై వేల డిగ్రీల వరకు వేడెక్కవచ్చు.",
+          "lightning bolt close up"
+        ],
+        [
+          "ఇది సూర్యుడి ఉపరితల ఉష్ణోగ్రతకంటే అనేక రెట్లు ఎక్కువ.",
+          "sun surface solar flare"
+        ],
+        [
+          "వేగంగా వేడెక్కిన గాలి విస్తరించడం వల్ల ఉరుము ఏర్పడుతుంది.",
+          "thunderstorm lightning clouds"
+        ],
+        [
+          "ప్రకృతిలోని విద్యుత్ శక్తి ఎంత శక్తివంతమో మెరుపు చూపిస్తుంది.",
+          "lightning over landscape"
+        ]
+      ]
+    },
+    {
+      "id": "bioluminescence",
+      "title": "సముద్రం రాత్రివేళ నీలంగా ఎందుకు మెరుస్తుంది?",
+      "hook": "సముద్రంలో సహజమైన నీలి వెలుగు!",
+      "topic": "Bioluminescence",
+      "source_urls": [
+        "https://oceanservice.noaa.gov/facts/biolum.html"
+      ],
+      "scenes": [
+        [
+          "కొన్ని సముద్ర జీవులు తమ శరీరంలోనే వెలుగును ఉత్పత్తి చేస్తాయి.",
+          "bioluminescent blue ocean waves"
+        ],
+        [
+          "ఈ సహజ కాంతిని బయోల్యూమినెసెన్స్ అంటారు.",
+          "glowing plankton dark water"
+        ],
+        [
+          "కొన్ని సూక్ష్మ ప్లాంక్టన్ జీవులు అలలు కదిలినప్పుడు నీలంగా మెరుస్తాయి.",
+          "bioluminescent plankton beach"
+        ],
+        [
+          "ఈ వెలుగు ఆహారం పొందడానికి లేదా శత్రువుల నుంచి తప్పించుకోవడానికి ఉపయోగపడవచ్చు.",
+          "glowing jellyfish deep sea"
+        ],
+        [
+          "చీకటి సముద్రంలో కూడా సహజ కాంతిని సృష్టించే జీవులు ఉన్నాయి.",
+          "blue glowing ocean at night"
+        ]
+      ]
+    }
+  ]
+}
