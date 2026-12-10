@@ -21,14 +21,26 @@ def clean(value: Any)->str:
     if isinstance(value,dict): value=value.get("value","")
     return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",str(value)))).strip()
 
+def four_scene_story(story:dict[str,Any])->dict[str,Any]:
+    """Keep hook, explanation and payoff in four 10-second scenes."""
+    result=dict(story)
+    scenes=story.get("scenes",[])
+    if len(scenes)>=5:
+        result["scenes"]=[scenes[0],scenes[1],scenes[2],scenes[-1]]
+    elif len(scenes)==4:
+        result["scenes"]=scenes
+    else:
+        raise RuntimeError("Prepared story must contain at least four scenes")
+    return result
+
 def daily_story(topic: str|None=None)->dict[str,Any]:
     bank=json.loads((HERE/"script_bank.json").read_text(encoding="utf-8"))
     stories=bank["stories"]
     if topic:
         found=next((s for s in stories if topic.lower() in (s["id"]+" "+s["title"]).lower()),None)
-        if found: return found
+        if found: return four_scene_story(found)
     today=dt.datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    return stories[(today-dt.date(2025,1,1)).days % len(stories)]
+    return four_scene_story(stories[(today-dt.date(2025,1,1)).days % len(stories)])
 
 def load_tts():
     folder=snapshot_download(repo_id=TTS_MODEL_ID,ignore_patterns=["*.safetensors"])
@@ -39,7 +51,7 @@ def load_tts():
 def make_audio(tts:Any,text:str,path:Path)->float:
     tts.save_wav(tts.synthesize(text,voice=TTS_VOICE),str(path))
     with wave.open(str(path),"rb") as w: seconds=w.getnframes()/float(w.getframerate())
-    if seconds<=0 or seconds>7.85: raise RuntimeError(f"Telugu narration duration {seconds:.1f}s does not fit its 8-second scene")
+    if seconds<=0 or seconds>9.85: raise RuntimeError(f"Telugu narration duration {seconds:.1f}s does not fit its 8-second scene")
     return seconds
 
 def _words(value:str)->set[str]:
@@ -110,13 +122,13 @@ def visual_clip(asset:dict[str,Any],dest:Path,work:Path,index:int)->None:
     src=work/f"source_{index:02d}{'.mp4' if asset['media_type']=='video' else '.img'}"
     download(asset,src)
     if asset["media_type"]=="video":
-        ffmpeg(["ffmpeg","-y","-stream_loop","-1","-i",str(src),"-t","8","-an","-vf",
+        ffmpeg(["ffmpeg","-y","-stream_loop","-1","-i",str(src),"-t","10","-an","-vf",
           "scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,fps=30,eq=saturation=1.22:contrast=1.06,setsar=1",
           "-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p",str(dest)])
     else:
-        ffmpeg(["ffmpeg","-y","-loop","1","-framerate","30","-i",str(src),"-t","8","-vf",
+        ffmpeg(["ffmpeg","-y","-loop","1","-framerate","30","-i",str(src),"-t","10","-vf",
           "scale=2400:4267:force_original_aspect_ratio=increase,crop=2400:4267,"
-          "zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=240:s=2160x3840:fps=30,eq=saturation=1.22:contrast=1.06,setsar=1",
+          "zoompan=z='min(zoom+0.0007,1.12)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=300:s=2160x3840:fps=30,eq=saturation=1.22:contrast=1.06,setsar=1",
           "-an","-c:v","libx264","-preset","veryfast","-crf","21","-pix_fmt","yuv420p",str(dest)])
 
 def make_music(path:Path)->None:
@@ -151,8 +163,8 @@ def render(clips:list[Path],audios:list[Path],srt:Path,out:Path,work:Path,music:
     for i,(clip,audio) in enumerate(zip(clips,audios)):
         seg=work/f"segment_{i:02d}.mp4"
         ffmpeg(["ffmpeg","-y","-i",str(clip),"-i",str(audio),"-filter_complex",
-          "[1:a]apad=pad_dur=8,atrim=duration=8,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
-          "-map","0:v:0","-map","[a]","-t","8","-c:v","copy","-c:a","aac","-b:a","160k","-ar","48000",
+          "[1:a]apad=pad_dur=10,atrim=duration=10,loudnorm=I=-16:TP=-1.5:LRA=11[a]",
+          "-map","0:v:0","-map","[a]","-t","10","-c:v","copy","-c:a","aac","-b:a","160k","-ar","48000",
           "-movflags","+faststart",str(seg)])
         segments.append(seg)
     concat=work/"concat.txt"
@@ -176,7 +188,7 @@ def main()->None:
     args=p.parse_args()
     OUT.mkdir(parents=True,exist_ok=True)
     story=daily_story(args.topic)
-    if len(story.get("scenes",[]))!=5: raise RuntimeError("Story must contain exactly five scenes")
+    if len(story.get("scenes",[]))!=4: raise RuntimeError("Story must contain exactly five scenes")
     print("Selected:",story["title"])
     with tempfile.TemporaryDirectory(prefix="telugu-reel-") as td:
         work=Path(td); print("Loading local male Telugu TTS:",TTS_MODEL_ID); tts=load_tts()
@@ -189,7 +201,7 @@ def main()->None:
             print(f"Voice duration: {duration:.2f}s")
         lines=[]
         for i,(line,_) in enumerate(story["scenes"]):
-            start=i*8; lines.extend([str(i+1),f"00:00:{start:02d},000 --> 00:00:{start+8:02d},000",wrap_telugu(line),""])
+            start=i*10; lines.extend([str(i+1),f"00:00:{start:02d},000 --> 00:00:{start+10:02d},000",wrap_telugu(line),""])
         srt=OUT/"subtitles.srt"; srt.write_text("\n".join(lines),encoding="utf-8")
         music=work/"original_ambient_music.wav"; make_music(music)
         output=OUT/"mana-tech-telugu-reel.mp4"; render(clips,audios,srt,output,work,music); validate(output)
@@ -200,7 +212,7 @@ def main()->None:
           "tts_model_license":"CC-BY-4.0","tts_attribution":"Indic Tiny TTS Telugu by Sulabh Katiyar; AI4Bharat Rasa dataset. https://huggingface.co/sulabhkatiyar/indic-tiny-tts-telugu",
           "narration":narration,"source_urls":story["source_urls"],
           "fact_check_note":"Prepared script with source links; review claims before publication.","media_policy":"Only scene-query or story-topic matched Commons assets are accepted; unrelated fallback is disabled.","subtitle_style":"Wrapped Telugu captions with safe bottom margin and dark translucent background.","music_note":"Original instrumental generated locally; mixed at a clearly audible level beneath narration; no third-party music track.",
-          "scenes":[{"seconds":8,"narration":line,"visual_query":query,"footage":asset}
+          "scenes":[{"seconds":10,"narration":line,"visual_query":query,"footage":asset}
                     for (line,query),asset in zip(story["scenes"],assets)]}
         (OUT/"manifest.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
         credits="\n".join(f"- {a['title']} — {a['artist'] or a['credit'] or 'Creator not stated'}; {a['license'] or 'See file page'}; {a['page_url']}" for a in assets)

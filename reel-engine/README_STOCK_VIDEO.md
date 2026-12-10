@@ -4,9 +4,9 @@ This is a separate daily Reel generator. It does not publish to Instagram/Facebo
 
 ## Daily output
 - Scheduled for 9:23 AM India time (GitHub can delay scheduled jobs during high load).
-- One 40-second vertical MP4 (1080×1920, 30 fps), with wrapped Telugu subtitles placed inside safe margins and timed per scene.
+- One 40-second vertical MP4 (2160×3840 (4K render resolution; source media resolution varies), 30 fps), with wrapped Telugu subtitles placed inside safe margins and timed per scene.
 - A quiet original ambient instrumental bed is synthesized locally and mixed under the male Telugu narration. No downloaded song, music API, paid licence or subscription is required.
-- Five 8-second scenes, Telugu male narration, burned-in Telugu subtitles and separate SRT.
+- Four 10-second scenes, Telugu male narration, burned-in Telugu subtitles and separate SRT.
 - Automatically selects a prepared Telugu story; no daily topic entry or approval.
 - Searches Wikimedia Commons separately for each scene. Candidate media must match the scene query or story topic; unrelated generic fallback footage is rejected. If no relevant video exists, it tries a relevant still image with cinematic pan/zoom; if neither is found, the run fails rather than showing unrelated visuals.
 - Uploads MP4, caption, subtitles and licence/source manifest as a GitHub Actions artifact for 7 days.

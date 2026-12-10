@@ -1,7 +1,7 @@
 """Shared constants for the isolated stock-video Reel engine."""
 DURATION_SECONDS = 40
-SCENE_COUNT = 5
-SCENE_SECONDS = 8
+SCENE_COUNT = 4
+SCENE_SECONDS = 10
 WIDTH = 2160
 HEIGHT = 3840
 FPS = 30

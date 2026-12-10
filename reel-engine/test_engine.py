@@ -6,17 +6,17 @@ class ReelTests(unittest.TestCase):
     def test_timeline(self):
         self.assertEqual(SCENE_COUNT * SCENE_SECONDS, DURATION_SECONDS)
     def test_vertical_format(self):
-        self.assertEqual((WIDTH, HEIGHT, FPS), (1080, 1920, 30))
+        self.assertEqual((WIDTH, HEIGHT, FPS), (2160, 3840, 30))
     def test_local_telugu_male_voice(self):
         self.assertEqual(TTS_MODEL_ID, "sulabhkatiyar/indic-tiny-tts-telugu")
         self.assertEqual(TTS_VOICE, "male")
     def test_story_has_five_scenes_and_sources(self):
         story = daily_story("octopus")
-        self.assertEqual(len(story["scenes"]), 5)
+        self.assertEqual(len(story["scenes"]), 4)
         self.assertTrue(story["source_urls"])
         self.assertTrue(all(len(scene) == 2 for scene in story["scenes"]))
     def test_unknown_topic_uses_daily_story(self):
-        self.assertEqual(len(daily_story("not-a-story")["scenes"]), 5)
+        self.assertEqual(len(daily_story("not-a-story")["scenes"]), 4)
     def test_telugu_subtitles_are_wrapped(self):
         wrapped = wrap_telugu("ఇది ఒక చిన్న తెలుగు వాక్యం వీడియోలో సరిగ్గా కనిపించాలి")
         self.assertIn("\n", wrapped)
