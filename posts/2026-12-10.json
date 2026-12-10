@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-10-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "deep-sea-bioluminescence",
       "language": "te",
       "title": "సముద్రపు చీకటిలో వెలిగే జీవులు!",
@@ -41,7 +41,10 @@
         "18106990106422605",
         "18106990127422605"
       ],
-      "carousel_container_started_at": "2026-12-10T05:54:50+00:00"
+      "carousel_container_started_at": "2026-12-10T05:54:50+00:00",
+      "creation_id": "18106990145422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-10T05:54:54+00:00"
     }
   ]
 }
