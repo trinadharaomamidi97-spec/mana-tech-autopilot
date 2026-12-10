@@ -1,0 +1,55 @@
+name: Mana Tech Telugu — Facebook Page Feed
+
+on:
+  schedule:
+    - cron: "0 16 * * *" # 9:30 PM IST, after Instagram Feed and safety retry
+  workflow_dispatch:
+    inputs:
+      post_date:
+        description: "Date of the Instagram Feed manifest (YYYY-MM-DD); blank means today in India"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+# Facebook state commits share main with the existing Instagram workflows.
+# Serialize commits, but do not call or modify either Instagram publisher.
+concurrency:
+  group: mana-tech-instagram-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish-facebook:
+    name: Mirror published Instagram Feed posts to Facebook Page
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Resolve publishing date
+        id: date
+        env:
+          POST_DATE: ${{ inputs.post_date || '' }}
+        run: |
+          DATE_TO_PUBLISH="$POST_DATE"
+          if [ -z "$DATE_TO_PUBLISH" ]; then
+            DATE_TO_PUBLISH="$(TZ=Asia/Kolkata date +%F)"
+          fi
+          echo "post_date=$DATE_TO_PUBLISH" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Publish Facebook Page Feed post(s)
+        env:
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_API_VERSION: ${{ vars.META_API_VERSION || 'v27.0' }}
+          POST_DATE: ${{ steps.date.outputs.post_date }}
+        run: python facebook-publisher/publish.py --date "$POST_DATE"
