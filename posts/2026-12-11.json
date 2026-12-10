@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-11",
+  "posts": [
+    {
+      "id": "2026-12-11-01",
+      "status": "staged",
+      "topic": "venus-long-day",
+      "language": "te",
+      "title": "వీనస్‌పై ఒక రోజు… ఒక ఏడాది కంటే పెద్దది!",
+      "description": "వీనస్ తన అక్షంపై చాలా నెమ్మదిగా తిరుగుతుంది. అక్కడి ఒక భ్రమణ దినం 243 భూమి రోజులు; ఒక సంవత్సరం మాత్రం 225 భూమి రోజులు.",
+      "call_to_action": "వీనస్‌పై సూర్యోదయం ఎలా ఉంటుందో ఊహించగలరా?",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Venus",
+        "#SpaceScience",
+        "#NASA",
+        "#TeluguFacts"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-11/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-11/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-11/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-11/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-11/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about venus long day.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Venus Facts — NASA Science",
+          "url": "https://science.nasa.gov/venus/venus-facts/",
+          "checked_at": "2026-12-11"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
