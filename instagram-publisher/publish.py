@@ -203,8 +203,8 @@ def publish_post(post: dict, manifest: dict, manifest_path: Path, ig_user_id: st
     post_id = post["id"]
     status = post["status"]
 
-    if status in {"draft", "published", "failed", "publishing", "carousel_container_creating"}:
-        if status in {"publishing", "carousel_container_creating"}:
+    if status in {"draft", "published", "failed", "publishing", "container_creating", "carousel_container_creating"}:
+        if status in {"publishing", "container_creating", "carousel_container_creating"}:
             print(f"MANUAL CHECK REQUIRED: {post_id} is in {status}; not resubmitting.")
         else:
             print(f"Skipping {post_id}: status={status}")
@@ -248,6 +248,11 @@ def publish_post(post: dict, manifest: dict, manifest_path: Path, ig_user_id: st
                 "access_token": token,
             })
         else:
+            # Persist before container creation. If Meta accepts the request but
+            # the response is lost, a retry must not create another container.
+            post["status"] = "container_creating"
+            post["container_creation_started_at"] = now_utc()
+            save(manifest, manifest_path, f"Mark Instagram container creation started for {post_id}")
             container = graph_request("POST", f"{ig_user_id}/media", {
                 "image_url": post["image_url"],
                 "caption": caption,
@@ -329,13 +334,13 @@ def main() -> int:
     for post in posts:
         validate_post(post)
 
-    queued = [p for p in posts if p.get("status") in {"queued", "container_ready", "publishing", "carousel_container_creating"}]
+    queued = [p for p in posts if p.get("status") in {"queued", "container_ready", "publishing", "container_creating", "carousel_container_creating"}]
     if not queued:
         print("No queued posts to publish for this date.")
         return 0
 
     for post in posts:
-        if post.get("status") in {"queued", "container_ready", "draft", "published", "failed", "publishing", "carousel_container_creating"}:
+        if post.get("status") in {"queued", "container_ready", "draft", "published", "failed", "publishing", "container_creating", "carousel_container_creating"}:
             publish_post(post, manifest, manifest_path, ig_user_id, token)
         else:
             raise ValueError(f"Post {post.get('id')} has unsupported status {post.get('status')}.")
