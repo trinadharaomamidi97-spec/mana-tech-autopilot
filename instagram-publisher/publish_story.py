@@ -131,10 +131,10 @@ def main():
         if status == "published":
             print(f"Skipping already-published Story {story_id}.")
             continue
-        if status == "publishing":
+        if status in ("publishing", "container_creating"):
             print(
                 f"MANUAL CHECK REQUIRED: Story {story_id} has an ambiguous "
-                "publish attempt; it will not be submitted again."
+                f"{status} attempt; it will not be submitted again."
             )
             continue
         if status not in ("queued", "container_ready"):
@@ -144,6 +144,13 @@ def main():
             url = str(story.get("image_url", ""))
             if not url.startswith(PREFIX + args.date + "/"):
                 raise RuntimeError("Story image URL is outside the approved repository folder.")
+            # Persist before container creation so an ambiguous Meta
+            # response cannot cause a retry to create a second container.
+            story["status"] = "container_creating"
+            story["container_creation_started_at"] = datetime.now(timezone.utc).isoformat()
+            save_manifest(
+                manifest, path, f"Mark Instagram Story container creation started: {story_id}"
+            )
             print(f"Creating Story container for {story_id}...")
             container = call(
                 "POST",
