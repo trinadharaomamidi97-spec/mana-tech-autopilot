@@ -3,7 +3,7 @@
   "stories": [
     {
       "id": "2026-12-12-story-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "black-holes",
       "title": "కాంతి కూడా తప్పించుకోలేని అంతరిక్ష రహస్యం!",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-12/story-01.jpg",
@@ -13,7 +13,9 @@
       "container_creation_started_at": "2026-12-11T20:00:59.349718+00:00",
       "creation_id": "18107309624422605",
       "container_created_at": "2026-12-11T20:01:04.632049+00:00",
-      "publish_started_at": "2026-12-11T20:01:06.675737+00:00"
+      "publish_started_at": "2026-12-11T20:01:06.675737+00:00",
+      "instagram_media_id": "18103112117108660",
+      "published_at": "2026-12-11T20:01:11.321212+00:00"
     }
   ]
 }
