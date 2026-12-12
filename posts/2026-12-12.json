@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-12-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "black-holes",
       "language": "te",
       "title": "కాంతి కూడా తప్పించుకోలేని అంతరిక్ష రహస్యం!",
@@ -41,7 +41,10 @@
         "18107402492422605",
         "18107402513422605"
       ],
-      "carousel_container_started_at": "2026-12-12T07:49:28+00:00"
+      "carousel_container_started_at": "2026-12-12T07:49:28+00:00",
+      "creation_id": "18107402537422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-12T07:49:34+00:00"
     }
   ]
 }
