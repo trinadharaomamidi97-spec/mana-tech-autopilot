@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-13-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "axolotl-regeneration",
       "language": "te",
       "title": "తన శరీర భాగాలను తిరిగి పెంచుకునే జీవి!",
@@ -40,7 +40,8 @@
         "18107685593422605",
         "18107685620422605",
         "18107685638422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-13T06:03:03+00:00"
     }
   ]
 }
