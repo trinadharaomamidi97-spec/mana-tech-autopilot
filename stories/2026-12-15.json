@@ -3,7 +3,7 @@
   "stories": [
     {
       "id": "2026-12-15-story-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "honeybee-waggle-dance",
       "title": "తేనెటీగలు నాట్యంతో దారి చెబుతాయి!",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-15/story-01.jpg",
@@ -13,7 +13,9 @@
       "container_creation_started_at": "2026-12-14T19:57:33.013715+00:00",
       "creation_id": "18108060731422605",
       "container_created_at": "2026-12-14T19:57:38.778566+00:00",
-      "publish_started_at": "2026-12-14T19:57:40.419740+00:00"
+      "publish_started_at": "2026-12-14T19:57:40.419740+00:00",
+      "instagram_media_id": "18078326159743749",
+      "published_at": "2026-12-14T19:57:43.998287+00:00"
     }
   ]
 }
