@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-15-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "honeybee-waggle-dance",
       "language": "te",
       "title": "తేనెటీగలు నాట్యంతో దారి చెబుతాయి!",
@@ -40,7 +40,8 @@
         "18108181349422605",
         "18108181370422605",
         "18108181388422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-15T12:10:02+00:00"
     }
   ]
 }
