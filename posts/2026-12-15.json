@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-15-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "honeybee-waggle-dance",
       "language": "te",
       "title": "తేనెటీగలు నాట్యంతో దారి చెబుతాయి!",
@@ -45,7 +45,9 @@
       "creation_id": "18108181448422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-15T12:10:06+00:00",
-      "publish_started_at": "2026-12-15T12:10:07+00:00"
+      "publish_started_at": "2026-12-15T12:10:07+00:00",
+      "instagram_media_id": "18182839186456255",
+      "published_at": "2026-12-15T12:10:13+00:00"
     }
   ]
 }
