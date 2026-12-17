@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-18-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "saturn-rings",
       "language": "te",
       "title": "మంచు ముక్కలతో ఏర్పడిన గ్రహపు వలయాలు!",
@@ -45,7 +45,9 @@
       "creation_id": "18108577310422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-17T19:54:59+00:00",
-      "publish_started_at": "2026-12-17T19:55:01+00:00"
+      "publish_started_at": "2026-12-17T19:55:01+00:00",
+      "instagram_media_id": "18103020767408679",
+      "published_at": "2026-12-17T19:55:08+00:00"
     }
   ]
 }
