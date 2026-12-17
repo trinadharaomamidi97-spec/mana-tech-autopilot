@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-18-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "saturn-rings",
       "language": "te",
       "title": "మంచు ముక్కలతో ఏర్పడిన గ్రహపు వలయాలు!",
@@ -40,7 +40,8 @@
         "18108577220422605",
         "18108577247422605",
         "18108577265422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-17T19:54:56+00:00"
     }
   ]
 }
