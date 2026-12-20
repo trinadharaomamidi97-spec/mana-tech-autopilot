@@ -3,7 +3,7 @@
   "stories": [
     {
       "id": "2026-12-20-story-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "octopus-three-hearts",
       "title": "ఆక్టోపస్‌కు మూడు గుండెలు ఉంటాయని తెలుసా?",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-20/story-01.jpg",
@@ -13,7 +13,9 @@
       "container_creation_started_at": "2026-12-20T09:41:30.620572+00:00",
       "creation_id": "18109036277422605",
       "container_created_at": "2026-12-20T09:41:36.828333+00:00",
-      "publish_started_at": "2026-12-20T09:41:38.419573+00:00"
+      "publish_started_at": "2026-12-20T09:41:38.419573+00:00",
+      "instagram_media_id": "18084393122568002",
+      "published_at": "2026-12-20T09:41:42.259271+00:00"
     }
   ]
 }
