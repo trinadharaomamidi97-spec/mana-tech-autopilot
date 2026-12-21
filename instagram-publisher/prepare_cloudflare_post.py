@@ -29,8 +29,7 @@ def _legacy_topic(slug: str) -> dict:
     return next(item for item in TOPICS if item["slug"] == slug)
 
 
-# Only science, wildlife, nature and world-curiosity topics are eligible here.
-# Temple and heritage entries in the legacy Commons list are intentionally excluded.
+# Existing non-devotional rotation, preserved for dates outside the test.
 TOPIC_ROTATION = [
     _legacy_topic("octopus-three-hearts"),
     _legacy_topic("deep-sea-bioluminescence"),
@@ -102,8 +101,82 @@ TOPIC_ROTATION = [
 ]
 
 
+# Seven-day devotional creative test: 21–27 December 2026.
+# After this window, the existing science/nature rotation resumes unchanged.
+DEVOTIONAL_TEST_START = date(2026, 12, 21)
+DEVOTIONAL_TEST_END = date(2026, 12, 27)
+DEVOTIONAL_TEST_TOPICS = [
+    {
+        "slug": "shiva-parvati-divine-love", "category": "DEVOTIONAL",
+        "title": "శివపార్వతుల దివ్యమైన అనుబంధం",
+        "description": "శివపార్వతుల రూపం ప్రేమ, పరస్పర గౌరవం, శక్తి మరియు ప్రశాంతతకు ప్రతీకగా భక్తి సంప్రదాయాల్లో ఆరాధించబడుతుంది. ఈ దివ్య జంటను సున్నితమైన, ప్రశాంతమైన కళాత్మక రూపంలో చూపించే భక్తి చిత్రం.",
+        "cta": "ఓం నమః శివాయ అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Hinduism",
+        "hashtags": ["#ManaTechTelugu", "#ShivaParvati", "#LordShiva", "#DevotionalArt", "#SanatanaDharma"],
+    },
+    {
+        "slug": "lord-venkateswara", "category": "DEVOTIONAL",
+        "title": "శ్రీ వేంకటేశ్వర స్వామి దివ్య దర్శనం",
+        "description": "తిరుమల శ్రీ వేంకటేశ్వర స్వామి భక్తుల ఆరాధనలో కరుణ, ఆశీర్వాదం మరియు ఆశకు ప్రతీక. బంగారు ఆభరణాలు, పచ్చని పట్టువస్త్రాలు, వైభవమైన ఆలయ నేపథ్యంతో గౌరవప్రదమైన దివ్య రూపం.",
+        "cta": "గోవిందా గోవిందా అని కామెంట్ చేయండి.",
+        "source_title": "Tirumala Tirupati Devasthanams",
+        "source_url": "https://www.tirumala.org/",
+        "hashtags": ["#ManaTechTelugu", "#Govinda", "#Venkateswara", "#Tirumala", "#Devotional"],
+    },
+    {
+        "slug": "lord-krishna", "category": "DEVOTIONAL",
+        "title": "మురళీ మోహనుడి మనోహర రూపం",
+        "description": "శ్రీకృష్ణుడి వేణుగానం, మయూర పింఛం మరియు ప్రశాంతమైన చిరునవ్వు భక్తి కళలో ఆనందం, ప్రేమ మరియు దైవిక సౌందర్యాన్ని ప్రతిబింబిస్తాయి. వృందావన ప్రకృతి మధ్య మనోహరమైన దృశ్యం.",
+        "cta": "జై శ్రీకృష్ణ అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Krishna-Hindu-deity",
+        "hashtags": ["#ManaTechTelugu", "#LordKrishna", "#RadheKrishna", "#Vrindavan", "#DevotionalArt"],
+    },
+    {
+        "slug": "rama-sita", "category": "DEVOTIONAL",
+        "title": "శ్రీరామ సీతమ్మల కల్యాణ వైభవం",
+        "description": "శ్రీరాముడు మరియు సీతాదేవి రూపాలు ధర్మం, నిబద్ధత, సహనం మరియు పరస్పర గౌరవానికి ప్రతీకలుగా భక్తి సంప్రదాయాల్లో నిలిచాయి. పుష్పాలతో అలంకరించిన దివ్యమైన ఆలయ వాతావరణం.",
+        "cta": "జై శ్రీరామ్ అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Rama-Hindu-deity",
+        "hashtags": ["#ManaTechTelugu", "#JaiShriRam", "#SitaRam", "#Ramayana", "#Devotional"],
+    },
+    {
+        "slug": "lord-ganesha", "category": "DEVOTIONAL",
+        "title": "విఘ్నేశ్వరుడి ఆశీర్వాదం",
+        "description": "గణపతి స్వామి జ్ఞానం, శుభారంభం మరియు విఘ్నాలను తొలగించే దైవంగా పూజించబడతారు. సాంప్రదాయ ఆభరణాలు, పుష్పాలు మరియు దీపాల వెలుగులతో అందమైన భక్తి దృశ్యం.",
+        "cta": "గణపతి బప్పా మోరియా అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Ganesha",
+        "hashtags": ["#ManaTechTelugu", "#LordGanesha", "#Ganesh", "#Ganapathi", "#DevotionalArt"],
+    },
+    {
+        "slug": "goddess-durga", "category": "DEVOTIONAL",
+        "title": "జగన్మాత దుర్గాదేవి దివ్య తేజస్సు",
+        "description": "దుర్గాదేవి శక్తి, ధైర్యం మరియు ధర్మ విజయానికి ప్రతీకగా ఆరాధించబడతారు. సింహవాహనంపై తేజోవంతంగా, సంప్రదాయ అలంకరణలతో గౌరవప్రదమైన దివ్య రూపం.",
+        "cta": "జై మాతా దీ అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Durga",
+        "hashtags": ["#ManaTechTelugu", "#DurgaMata", "#JaiMataDi", "#DivineShakti", "#Devotional"],
+    },
+    {
+        "slug": "lord-hanuman", "category": "DEVOTIONAL",
+        "title": "ఆంజనేయ స్వామి భక్తి బలం",
+        "description": "హనుమంతుడు అపారమైన భక్తి, ధైర్యం, సేవాభావం మరియు బలానికి ప్రతీకగా కొలవబడతారు. ఉదయపు దివ్య కాంతిలో ఆలయ ప్రాంగణంతో కూడిన శక్తివంతమైన, భక్తిపూర్వక చిత్రం.",
+        "cta": "జై హనుమాన్ అని కామెంట్ చేయండి.",
+        "source_title": "Hindu devotional tradition",
+        "source_url": "https://www.britannica.com/topic/Hanuman",
+        "hashtags": ["#ManaTechTelugu", "#JaiHanuman", "#AnjaneyaSwamy", "#Hanuman", "#DevotionalArt"],
+    },
+]
+
+
 def select_topic(post_date: date) -> dict:
-    """Rotate through curated non-temple topics without adjacent repeats."""
+    """Use devotional topics for the approved seven-day test, then resume the old rotation."""
+    if DEVOTIONAL_TEST_START <= post_date <= DEVOTIONAL_TEST_END:
+        day_index = (post_date - DEVOTIONAL_TEST_START).days
+        return DEVOTIONAL_TEST_TOPICS[day_index]
     day_index = (post_date - BASE_DATE).days
     return TOPIC_ROTATION[day_index % len(TOPIC_ROTATION)]
 
@@ -122,23 +195,30 @@ def slide_copy(topic: dict) -> list[tuple[str, str]]:
 def make_prompt(topic: dict, slide_number: int, heading: str = "", body: str = "") -> str:
     subject = topic["slug"].replace("-", " ")
     directions = (
-        "an expansive cinematic hero shot with one unmistakable focal subject",
-        "a lively environmental scene showing the subject in its natural setting",
-        "an intricate macro close-up revealing vivid texture, colour and fine detail",
-        "a surprising dynamic angle with rich depth and a visually memorable moment",
+        "a breathtaking full devotional portrait with a clear, reverent focal subject",
+        "a grand sacred temple setting with ornate gold details, lamps and rich atmosphere",
+        "a close portrait emphasizing serene expression, traditional ornaments and fine details",
+        "a distinctive cinematic devotional scene with flowers, glowing lamps and depth",
+    )
+    devotional_style = (
+        "Create premium, ultra-detailed 4K-style devotional digital artwork inspired by "
+        "the supplied Hindu deity subject. Depict the deity respectfully with traditional "
+        "iconography, accurate recognizable attributes, serene divine expression, graceful "
+        "anatomy, intricate gold jewellery, richly detailed traditional clothing, beautiful "
+        "temple architecture and a luminous sacred atmosphere. Use vibrant jewel tones, "
+        "emerald greens, warm gold, soft radiant lighting, realistic textures and exceptional "
+        "fine detail. Avoid plastic-looking faces, distorted hands, extra fingers, malformed "
+        "features, frightening expressions and inaccurate iconography. "
     )
     return (
-        f"Create a stunning premium photorealistic cinematic image about {subject}. "
-        f"Image {slide_number} of a four-image Instagram carousel. "
-        f"Visual direction: {directions[slide_number - 1]}. "
-        f"Factual context: {topic['description']} "
-        "Use vibrant natural colours, beautiful lighting, realistic materials, rich detail, "
-        "strong composition and an immersive environment. Make the subject large, clear and "
-        "visually compelling; fill the entire frame with the scene. Portrait 4:5, 1080x1350. "
-        "ABSOLUTELY NO text, letters, words, numbers, captions, typography, titles, labels, "
-        "logos, watermarks, borders, frames, panels, boxes, banners, text gradients, graphic "
-        "design, infographic, poster layout, UI, or empty space reserved for text. "
-        "The output must be a clean standalone photograph/artistic visual only."
+        devotional_style
+        + f"Image {slide_number} of a four-image Instagram carousel about {subject}. "
+        + f"Visual direction: {directions[slide_number - 1]}. "
+        + f"Context: {topic['description']} "
+        + "Create a polished, visually striking, high-resolution composition with the deity "
+          "large, clear and beautifully lit. Feed crop-safe portrait 4:5 composition, 1080x1350. "
+          "No text, letters, captions, typography, logos, watermarks, borders, frames, panels, "
+          "boxes, banners, infographic elements or poster layout. Clean artwork only."
     )
 
 
@@ -200,11 +280,16 @@ def main() -> int:
         # Keep the existing Story workflow independent: one dedicated AI Story image.
         print("Generating the separate Story image...")
         story_bytes = cloudflare_generate(
-            "Create a vibrant cinematic vertical 9:16 photorealistic image about "
+            "Create premium ultra-detailed 4K-style Hindu devotional digital artwork in "
+            "vertical 9:16 Story composition about "
             + topic["slug"].replace("-", " ")
-            + ". Fill the frame with a colourful scene and clear focal subject. "
-              "No text, letters, captions, logos, watermarks, panels, boxes, borders, "
-              "poster design, infographic or graphic overlays. Clean image only.",
+            + ". Show the deity respectfully with recognizable traditional iconography, "
+              "serene expression, graceful anatomy, intricate gold ornaments, rich traditional "
+              "clothing, beautiful temple details, flowers, glowing lamps and a luminous sacred "
+              "atmosphere. Use vibrant emerald green, warm gold and jewel tones, cinematic light, "
+              "crisp fine detail and a strong central focal subject. Keep the deity fully inside "
+              "the vertical frame. No text, letters, captions, logos, watermarks, panels, boxes, "
+              "borders, poster design, infographic or graphic overlays. Clean artwork only.",
             account_id, token,
         )
         story_dir = temp_dir / "story"
