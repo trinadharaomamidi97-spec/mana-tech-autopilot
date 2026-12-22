@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-22",
+  "posts": [
+    {
+      "id": "2026-12-22-01",
+      "status": "staged",
+      "topic": "lord-venkateswara",
+      "language": "te",
+      "title": "శ్రీ వేంకటేశ్వర స్వామి దివ్య దర్శనం",
+      "description": "తిరుమల శ్రీ వేంకటేశ్వర స్వామి భక్తుల ఆరాధనలో కరుణ, ఆశీర్వాదం మరియు ఆశకు ప్రతీక. బంగారు ఆభరణాలు, పచ్చని పట్టువస్త్రాలు, వైభవమైన ఆలయ నేపథ్యంతో గౌరవప్రదమైన దివ్య రూపం.",
+      "call_to_action": "గోవిందా గోవిందా అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#Govinda",
+        "#Venkateswara",
+        "#Tirumala",
+        "#Devotional"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-22/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-22/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-22/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-22/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-22/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about lord venkateswara.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Tirumala Tirupati Devasthanams",
+          "url": "https://www.tirumala.org/",
+          "checked_at": "2026-12-22"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
