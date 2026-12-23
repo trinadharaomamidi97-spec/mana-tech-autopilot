@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-24-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "rama-sita",
       "language": "te",
       "title": "శ్రీరామ సీతమ్మల కల్యాణ వైభవం",
@@ -40,7 +40,8 @@
         "18109614905422605",
         "18109614926422605",
         "18109614944422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-23T19:08:34+00:00"
     }
   ]
 }
