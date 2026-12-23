@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-24",
+  "posts": [
+    {
+      "id": "2026-12-24-01",
+      "status": "staged",
+      "topic": "rama-sita",
+      "language": "te",
+      "title": "శ్రీరామ సీతమ్మల కల్యాణ వైభవం",
+      "description": "శ్రీరాముడు మరియు సీతాదేవి రూపాలు ధర్మం, నిబద్ధత, సహనం మరియు పరస్పర గౌరవానికి ప్రతీకలుగా భక్తి సంప్రదాయాల్లో నిలిచాయి. పుష్పాలతో అలంకరించిన దివ్యమైన ఆలయ వాతావరణం.",
+      "call_to_action": "జై శ్రీరామ్ అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#JaiShriRam",
+        "#SitaRam",
+        "#Ramayana",
+        "#Devotional"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-24/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-24/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-24/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-24/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-24/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about rama sita.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Hindu devotional tradition",
+          "url": "https://www.britannica.com/topic/Rama-Hindu-deity",
+          "checked_at": "2026-12-24"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
