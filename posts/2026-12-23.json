@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-23",
+  "posts": [
+    {
+      "id": "2026-12-23-01",
+      "status": "staged",
+      "topic": "lord-krishna",
+      "language": "te",
+      "title": "మురళీ మోహనుడి మనోహర రూపం",
+      "description": "శ్రీకృష్ణుడి వేణుగానం, మయూర పింఛం మరియు ప్రశాంతమైన చిరునవ్వు భక్తి కళలో ఆనందం, ప్రేమ మరియు దైవిక సౌందర్యాన్ని ప్రతిబింబిస్తాయి. వృందావన ప్రకృతి మధ్య మనోహరమైన దృశ్యం.",
+      "call_to_action": "జై శ్రీకృష్ణ అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#LordKrishna",
+        "#RadheKrishna",
+        "#Vrindavan",
+        "#DevotionalArt"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-23/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-23/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-23/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-23/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-23/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about lord krishna.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Hindu devotional tradition",
+          "url": "https://www.britannica.com/topic/Krishna-Hindu-deity",
+          "checked_at": "2026-12-23"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
