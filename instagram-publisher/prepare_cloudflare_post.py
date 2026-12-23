@@ -193,32 +193,49 @@ def slide_copy(topic: dict) -> list[tuple[str, str]]:
 
 
 def make_prompt(topic: dict, slide_number: int, heading: str = "", body: str = "") -> str:
+    """Build image instructions that match the selected topic category."""
     subject = topic["slug"].replace("-", " ")
-    directions = (
-        "a breathtaking full devotional portrait with a clear, reverent focal subject",
-        "a grand sacred temple setting with ornate gold details, lamps and rich atmosphere",
-        "a close portrait emphasizing serene expression, traditional ornaments and fine details",
-        "a distinctive cinematic devotional scene with flowers, glowing lamps and depth",
-    )
-    devotional_style = (
-        "Create premium, ultra-detailed 4K-style devotional digital artwork inspired by "
-        "the supplied Hindu deity subject. Depict the deity respectfully with traditional "
-        "iconography, accurate recognizable attributes, serene divine expression, graceful "
-        "anatomy, intricate gold jewellery, richly detailed traditional clothing, beautiful "
-        "temple architecture and a luminous sacred atmosphere. Use vibrant jewel tones, "
-        "emerald greens, warm gold, soft radiant lighting, realistic textures and exceptional "
-        "fine detail. Avoid plastic-looking faces, distorted hands, extra fingers, malformed "
-        "features, frightening expressions and inaccurate iconography. "
-    )
+    category = topic.get("category", "").casefold()
+    if category == "devotional":
+        directions = (
+            "a breathtaking full devotional portrait with a clear, reverent focal subject",
+            "a grand sacred setting with ornate gold details, lamps and rich atmosphere",
+            "a close portrait emphasizing serene expression, traditional ornaments and fine details",
+            "a distinctive cinematic devotional scene with flowers, glowing lamps and depth",
+        )
+        style = (
+            "Create premium, ultra-detailed 4K-style Hindu devotional artwork. Depict the "
+            "specific deity named in the topic respectfully, with recognizable traditional "
+            "iconography, accurate attributes, serene expression, graceful anatomy, intricate "
+            "ornaments and traditional clothing. Use vibrant jewel tones, emerald greens, warm "
+            "gold, cinematic radiant lighting, realistic textures and exceptional fine detail. "
+            "Avoid inaccurate iconography, distorted hands, extra fingers or malformed features. "
+        )
+        focal = "the deity"
+    else:
+        directions = (
+            "a striking realistic wildlife or scientific subject in its natural environment",
+            "a cinematic wide environmental view that explains the subject visually",
+            "a detailed close-up showing the subject's most distinctive real-world features",
+            "a visually compelling documentary-style scene with natural depth and lighting",
+        )
+        style = (
+            "Create premium, photorealistic 4K-style science and nature documentary artwork "
+            "about the exact topic provided. Show scientifically plausible details, realistic "
+            "textures, natural lighting, accurate proportions and a clear visual focal subject. "
+            "Do not add religious, devotional, deity, temple or unrelated subject matter. "
+        )
+        focal = "the scientific or natural subject"
     return (
-        devotional_style
+        style
         + f"Image {slide_number} of a four-image Instagram carousel about {subject}. "
         + f"Visual direction: {directions[slide_number - 1]}. "
-        + f"Context: {topic['description']} "
-        + "Create a polished, visually striking, high-resolution composition with the deity "
-          "large, clear and beautifully lit. Feed crop-safe portrait 4:5 composition, 1080x1350. "
-          "No text, letters, captions, typography, logos, watermarks, borders, frames, panels, "
-          "boxes, banners, infographic elements or poster layout. Clean artwork only."
+        + f"Topic context for visual accuracy: {topic['description']} "
+        + f"Create a polished, visually striking, high-resolution composition with {focal} "
+        + "large, clear and beautifully lit. Feed crop-safe portrait 4:5 composition, 1080x1350. "
+        + "ABSOLUTELY NO text, letters, captions, typography, logos, watermarks, borders, frames, "
+        + "panels, boxes, banners, infographic elements or poster layout. Create a clean standalone "
+        + "image containing artwork only; do not leave space for text or add graphic overlays."
     )
 
 
