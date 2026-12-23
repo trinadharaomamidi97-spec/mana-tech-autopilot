@@ -40,6 +40,17 @@ class CarouselGenerationTests(unittest.TestCase):
         self.assertIn("clean standalone", prompt)
         self.assertNotIn("space near the lower quarter", prompt)
 
+    def test_science_prompt_does_not_use_devotional_art_direction(self):
+        prompt = generator.make_prompt(generator.TOPIC_ROTATION[0], 1)
+        self.assertIn("science and nature documentary artwork", prompt)
+        self.assertNotIn("Hindu devotional artwork", prompt)
+        self.assertNotIn("temple architecture", prompt)
+
+    def test_devotional_prompt_uses_deity_art_direction(self):
+        prompt = generator.make_prompt(generator.DEVOTIONAL_TEST_TOPICS[0], 1)
+        self.assertIn("Hindu devotional artwork", prompt)
+        self.assertIn("ABSOLUTELY NO text", prompt)
+
     def test_rendered_slide_is_clean_feed_jpeg(self):
         source = BytesIO()
         Image.new("RGB", (1080, 1920), (45, 85, 125)).save(source, format="JPEG")
