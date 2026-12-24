@@ -14,10 +14,22 @@ from pathlib import Path
 
 from PIL import Image
 from cloudflare_image import cloudflare_generate
-from prepare_cloudflare_post import TOPIC_ROTATION, make_prompt, render_clean_image, slide_copy
+from prepare_cloudflare_post import (
+    DEVOTIONAL_TEST_TOPICS,
+    TOPIC_ROTATION,
+    make_prompt,
+    render_clean_image,
+    slide_copy,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "trinadharaomamidi97-spec/mana-tech-autopilot"
+APPROVED_TOPICS = TOPIC_ROTATION + DEVOTIONAL_TEST_TOPICS
+
+
+def find_approved_topic(slug: str) -> dict | None:
+    """Resolve topics from both the regular and temporary devotional rotations."""
+    return next((item for item in APPROVED_TOPICS if item["slug"] == slug), None)
 
 
 def validate_jpeg(path: Path) -> None:
@@ -52,7 +64,7 @@ def main() -> int:
         raise RuntimeError("Manifest does not declare the expected four-slide carousel.")
 
     slug = post.get("topic")
-    topic = next((item for item in TOPIC_ROTATION if item["slug"] == slug), None)
+    topic = find_approved_topic(slug)
     if topic is None:
         raise RuntimeError(f"Topic {slug!r} is not in the approved topic rotation.")
 
