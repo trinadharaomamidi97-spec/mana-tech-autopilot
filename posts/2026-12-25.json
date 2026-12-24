@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-25",
+  "posts": [
+    {
+      "id": "2026-12-25-01",
+      "status": "staged",
+      "topic": "lord-ganesha",
+      "language": "te",
+      "title": "విఘ్నేశ్వరుడి ఆశీర్వాదం",
+      "description": "గణపతి స్వామి జ్ఞానం, శుభారంభం మరియు విఘ్నాలను తొలగించే దైవంగా పూజించబడతారు. సాంప్రదాయ ఆభరణాలు, పుష్పాలు మరియు దీపాల వెలుగులతో అందమైన భక్తి దృశ్యం.",
+      "call_to_action": "గణపతి బప్పా మోరియా అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#LordGanesha",
+        "#Ganesh",
+        "#Ganapathi",
+        "#DevotionalArt"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-25/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-25/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-25/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-25/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-25/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about lord ganesha.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Hindu devotional tradition",
+          "url": "https://www.britannica.com/topic/Ganesha",
+          "checked_at": "2026-12-25"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
