@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-25-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "lord-ganesha",
       "language": "te",
       "title": "విఘ్నేశ్వరుడి ఆశీర్వాదం",
@@ -41,7 +41,10 @@
         "18109815866422605",
         "18109815911422605"
       ],
-      "carousel_container_started_at": "2026-12-24T20:49:22+00:00"
+      "carousel_container_started_at": "2026-12-24T20:49:22+00:00",
+      "creation_id": "18109815977422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-24T20:49:27+00:00"
     }
   ]
 }
