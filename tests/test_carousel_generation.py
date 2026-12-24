@@ -8,9 +8,15 @@ from PIL import Image
 
 import prepare_cloudflare_post as generator
 import publish
+import repair_missing_carousel as repair
 
 
 class CarouselGenerationTests(unittest.TestCase):
+    def test_repair_accepts_devotional_rotation_topics(self):
+        topic = repair.find_approved_topic("rama-sita")
+        self.assertIsNotNone(topic)
+        self.assertEqual(topic["category"], "DEVOTIONAL")
+
     def test_four_distinct_photo_prompts(self):
         topic = generator.select_topic(date(2026, 11, 27))
         blocks = generator.slide_copy(topic)
