@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-25-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "lord-ganesha",
       "language": "te",
       "title": "విఘ్నేశ్వరుడి ఆశీర్వాదం",
@@ -45,7 +45,9 @@
       "creation_id": "18109815977422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-24T20:49:27+00:00",
-      "publish_started_at": "2026-12-24T20:49:28+00:00"
+      "publish_started_at": "2026-12-24T20:49:28+00:00",
+      "instagram_media_id": "18163067476520233",
+      "published_at": "2026-12-24T20:49:34+00:00"
     }
   ]
 }
