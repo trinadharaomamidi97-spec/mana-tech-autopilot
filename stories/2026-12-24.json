@@ -3,13 +3,14 @@
   "stories": [
     {
       "id": "2026-12-24-story-01",
-      "status": "queued",
+      "status": "container_creating",
       "topic": "rama-sita",
       "title": "శ్రీరామ సీతమ్మల కల్యాణ వైభవం",
       "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/stories/images/2026-12-24/story-01.jpg",
       "alt_text": "AI-generated artistic Story image about rama sita in India.",
       "image_origin": "Cloudflare Workers AI generated photo-only Story image",
-      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి."
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "container_creation_started_at": "2026-12-24T10:51:09.051117+00:00"
     }
   ]
 }
