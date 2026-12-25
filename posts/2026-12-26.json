@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-26-01",
-      "status": "publishing",
+      "status": "published",
       "topic": "goddess-durga",
       "language": "te",
       "title": "జగన్మాత దుర్గాదేవి దివ్య తేజస్సు",
@@ -45,7 +45,9 @@
       "creation_id": "18110008487422605",
       "media_surface": "FEED",
       "container_created_at": "2026-12-25T20:47:49+00:00",
-      "publish_started_at": "2026-12-25T20:47:50+00:00"
+      "publish_started_at": "2026-12-25T20:47:50+00:00",
+      "instagram_media_id": "18661429804001971",
+      "published_at": "2026-12-25T20:47:57+00:00"
     }
   ]
 }
