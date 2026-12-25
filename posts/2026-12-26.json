@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-26-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "goddess-durga",
       "language": "te",
       "title": "జగన్మాత దుర్గాదేవి దివ్య తేజస్సు",
@@ -41,7 +41,10 @@
         "18110008433422605",
         "18110008469422605"
       ],
-      "carousel_container_started_at": "2026-12-25T20:47:43+00:00"
+      "carousel_container_started_at": "2026-12-25T20:47:43+00:00",
+      "creation_id": "18110008487422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-25T20:47:49+00:00"
     }
   ]
 }
