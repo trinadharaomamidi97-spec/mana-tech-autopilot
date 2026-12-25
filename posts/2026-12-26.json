@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-26",
+  "posts": [
+    {
+      "id": "2026-12-26-01",
+      "status": "staged",
+      "topic": "goddess-durga",
+      "language": "te",
+      "title": "జగన్మాత దుర్గాదేవి దివ్య తేజస్సు",
+      "description": "దుర్గాదేవి శక్తి, ధైర్యం మరియు ధర్మ విజయానికి ప్రతీకగా ఆరాధించబడతారు. సింహవాహనంపై తేజోవంతంగా, సంప్రదాయ అలంకరణలతో గౌరవప్రదమైన దివ్య రూపం.",
+      "call_to_action": "జై మాతా దీ అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#DurgaMata",
+        "#JaiMataDi",
+        "#DivineShakti",
+        "#Devotional"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-26/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-26/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-26/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-26/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-26/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about goddess durga.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Hindu devotional tradition",
+          "url": "https://www.britannica.com/topic/Durga",
+          "checked_at": "2026-12-26"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
