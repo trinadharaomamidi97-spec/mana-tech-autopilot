@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-27",
+  "posts": [
+    {
+      "id": "2026-12-27-01",
+      "status": "staged",
+      "topic": "lord-hanuman",
+      "language": "te",
+      "title": "ఆంజనేయ స్వామి భక్తి బలం",
+      "description": "హనుమంతుడు అపారమైన భక్తి, ధైర్యం, సేవాభావం మరియు బలానికి ప్రతీకగా కొలవబడతారు. ఉదయపు దివ్య కాంతిలో ఆలయ ప్రాంగణంతో కూడిన శక్తివంతమైన, భక్తిపూర్వక చిత్రం.",
+      "call_to_action": "జై హనుమాన్ అని కామెంట్ చేయండి.",
+      "hashtags": [
+        "#ManaTechTelugu",
+        "#JaiHanuman",
+        "#AnjaneyaSwamy",
+        "#Hanuman",
+        "#DevotionalArt"
+      ],
+      "image_url": "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-27/post-01.jpg",
+      "image_urls": [
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-27/post-01.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-27/post-02.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-27/post-03.jpg",
+        "https://raw.githubusercontent.com/trinadharaomamidi97-spec/mana-tech-autopilot/main/posts/images/2026-12-27/post-04.jpg"
+      ],
+      "alt_text": "Four-image photo-only carousel about lord hanuman.",
+      "is_factual": true,
+      "sources": [
+        {
+          "title": "Hindu devotional tradition",
+          "url": "https://www.britannica.com/topic/Hanuman",
+          "checked_at": "2026-12-27"
+        }
+      ],
+      "image_origin": "Four clean Cloudflare Workers AI generated images with no text or graphic overlays",
+      "image_disclaimer": "చిత్రాలు AI ద్వారా రూపొందించిన కళాత్మక దృశ్యాలు; సమాచార వివరాలకు మూలాన్ని చూడండి.",
+      "carousel_slide_count": 4
+    }
+  ]
+}
