@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-27-01",
-      "status": "carousel_container_creating",
+      "status": "container_ready",
       "topic": "lord-hanuman",
       "language": "te",
       "title": "ఆంజనేయ స్వామి భక్తి బలం",
@@ -41,7 +41,10 @@
         "18110170229422605",
         "18110170250422605"
       ],
-      "carousel_container_started_at": "2026-12-26T19:37:00+00:00"
+      "carousel_container_started_at": "2026-12-26T19:37:00+00:00",
+      "creation_id": "18110170277422605",
+      "media_surface": "FEED",
+      "container_created_at": "2026-12-26T19:37:06+00:00"
     }
   ]
 }
