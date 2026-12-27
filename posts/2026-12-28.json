@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-28-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "monarch-butterfly-migration",
       "language": "te",
       "title": "వేల కిలోమీటర్లు ప్రయాణించే సీతాకోకచిలుక!",
@@ -40,7 +40,8 @@
         "18110355743422605",
         "18110355764422605",
         "18110355782422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-27T19:57:54+00:00"
     }
   ]
 }
