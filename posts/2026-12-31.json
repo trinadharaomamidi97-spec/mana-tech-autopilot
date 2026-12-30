@@ -3,7 +3,7 @@
   "posts": [
     {
       "id": "2026-12-31-01",
-      "status": "queued",
+      "status": "carousel_container_creating",
       "topic": "octopus-three-hearts",
       "language": "te",
       "title": "ఆక్టోపస్‌కు మూడు గుండెలు ఉంటాయని తెలుసా?",
@@ -40,7 +40,8 @@
         "18110886605422605",
         "18110886626422605",
         "18110886644422605"
-      ]
+      ],
+      "carousel_container_started_at": "2026-12-30T21:36:47+00:00"
     }
   ]
 }
